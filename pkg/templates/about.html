@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about NIGO, a digital agriculture marketplace connecting Nigerian farmers, customers, and transporters.">
+    <title>About NIGO | Our Story, Our Mission</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nigo: {
+                            50: "#effcf4",
+                            100: "#d7f8e3",
+                            500: "#10b981",
+                            600: "#059669",
+                            700: "#047857",
+                            800: "#065f46",
+                            900: "#064e3b"
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+    <!-- Navigation: replace the # links with your existing Flask endpoints if needed. -->
+    <header class="sticky top-0 z-40 border-b border-emerald-100 bg-white/95 backdrop-blur">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
+            <a href="/" class="flex items-center gap-3" aria-label="NIGO home">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-700 text-xl font-black text-white">N</span>
+                <span>
+                    <span class="block text-2xl font-black tracking-tight text-emerald-900">NIGO</span>
+                    <span class="-mt-1 block text-xs font-medium tracking-wide text-emerald-700">Farm • Trade • Thrive</span>
+                </span>
+            </a>
+            <div class="hidden items-center gap-7 md:flex">
+                <a href="{{url_for('homepage')}}" class="text-sm font-semibold text-slate-600 transition hover:text-emerald-700">Home</a>
+                <a href="#about-nigo" class="text-sm font-semibold text-slate-600 transition hover:text-emerald-700">About NIGO</a>
+                <a href="#author" class="text-sm font-semibold text-slate-600 transition hover:text-emerald-700">The Author</a>
+                <a href="#mission" class="text-sm font-semibold text-slate-600 transition hover:text-emerald-700">Our Mission</a>
+            </div>
+            <a href="#mission" class="rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-800">Discover Our Story</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="relative isolate overflow-hidden bg-emerald-950">
+            <div class="absolute inset-0 -z-10 bg-gradient-to-r from-emerald-950 via-emerald-900/95 to-emerald-800"></div>
+            <div class="absolute -right-20 -top-24 -z-10 h-96 w-96 rounded-full bg-lime-400/15 blur-3xl"></div>
+            <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:py-24 lg:grid-cols-2 lg:px-8 lg:py-28">
+                <div>
+                    <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/30 bg-white/10 px-4 py-2 text-sm font-semibold text-emerald-100">
+                        <span class="h-2 w-2 rounded-full bg-lime-300"></span>
+                        Rooted in real-life experience
+                    </p>
+                    <h1 class="max-w-2xl text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+                        About <span class="text-lime-300">NIGO</span>
+                    </h1>
+                    <p class="mt-6 max-w-xl text-lg leading-8 text-emerald-50 sm:text-xl">
+                        Connecting Nigerian farmers, customers, and transporters through technology—so farmers can reach buyers and more people can access fresh food.
+                    </p>
+                    <div class="mt-9 flex flex-wrap gap-3">
+                        <a href="#about-nigo" class="rounded-full bg-lime-300 px-6 py-3 font-bold text-emerald-950 transition hover:bg-lime-200">Explore the Project</a>
+                        <a href="#author" class="rounded-full border border-white/40 px-6 py-3 font-bold text-white transition hover:bg-white/10">Meet the Author</a>
+                    </div>
+                    <div class="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/15 pt-6 text-sm text-emerald-100">
+                        <span><strong class="text-white">People first</strong> — community-focused</span>
+                        <span><strong class="text-white">Technology</strong> — practical solutions</span>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -inset-4 rounded-[2rem] bg-lime-300/10 blur-xl"></div>
+                    <div class="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 p-7 shadow-2xl backdrop-blur-sm sm:p-9">
+                        <div class="flex items-center justify-between">
+                            <span class="rounded-full bg-lime-300/15 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-lime-200">The NIGO idea</span>
+                            <span class="text-3xl" aria-hidden="true">🌱</span>
+                        </div>
+                        <div class="mt-8 space-y-5">
+                            <div class="flex items-start gap-4 rounded-2xl bg-white/10 p-4">
+                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lime-300 text-xl">🌾</span>
+                                <div><h2 class="font-bold text-white">Farmers</h2><p class="mt-1 text-sm leading-6 text-emerald-100">Showcase farm produce and connect with potential customers.</p></div>
+                            </div>
+                            <div class="flex items-start gap-4 rounded-2xl bg-white/10 p-4">
+                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-xl">🛒</span>
+                                <div><h2 class="font-bold text-white">Customers</h2><p class="mt-1 text-sm leading-6 text-emerald-100">Find farm products and place orders through the marketplace.</p></div>
+                            </div>
+                            <div class="flex items-start gap-4 rounded-2xl bg-white/10 p-4">
+                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-300 text-xl">🚚</span>
+                                <div><h2 class="font-bold text-white">Transporters</h2><p class="mt-1 text-sm leading-6 text-emerald-100">Help move orders from sellers toward the people who buy them.</p></div>
+                            </div>
+                        </div>
+                        <p class="mt-7 text-sm leading-6 text-emerald-100">A project with a simple purpose: make connections across the food journey easier.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Intro -->
+        <section id="about-nigo" class="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 lg:px-8 lg:py-20">
+            <div class="mx-auto max-w-3xl text-center">
+                <p class="text-sm font-extrabold uppercase tracking-[0.2em] text-emerald-700">About the project</p>
+                <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">A digital marketplace with a human purpose</h2>
+                <p class="mt-5 text-lg leading-8 text-slate-600">
+                    NIGO is a digital agriculture marketplace designed to bring Nigerian farmers, customers, and transporters together on one platform. The goal is to help farmers present their produce to potential buyers, make it easier for customers to discover farm products, and support the delivery process.
+                </p>
+            </div>
+            <div class="mt-12 grid gap-5 md:grid-cols-3">
+                <article class="rounded-3xl border border-emerald-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl" aria-hidden="true">🌿</div>
+                    <h3 class="mt-5 text-xl font-extrabold text-slate-900">For farmers</h3>
+                    <p class="mt-3 leading-7 text-slate-600">A digital space to list produce and help more potential customers discover what local farmers have to offer.</p>
+                </article>
+                <article class="rounded-3xl border border-emerald-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl" aria-hidden="true">🥬</div>
+                    <h3 class="mt-5 text-xl font-extrabold text-slate-900">For customers</h3>
+                    <p class="mt-3 leading-7 text-slate-600">A more convenient way to browse available farm products and make purchasing decisions.</p>
+                </article>
+                <article class="rounded-3xl border border-emerald-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl" aria-hidden="true">🚚</div>
+                    <h3 class="mt-5 text-xl font-extrabold text-slate-900">For transporters</h3>
+                    <p class="mt-3 leading-7 text-slate-600">A role in the marketplace that helps coordinate the movement of orders between sellers and customers.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Author -->
+        <section id="author" class="scroll-mt-24 border-y border-emerald-100 bg-white">
+            <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:px-8 lg:py-20">
+                <div class="relative">
+                    <div class="rounded-[2rem] bg-gradient-to-br from-emerald-800 to-emerald-950 p-8 text-white shadow-xl sm:p-10">
+                        <div class="flex h-20 w-20 items-center justify-center rounded-3xl bg-lime-300 text-3xl font-black text-emerald-950">SS</div>
+                        <p class="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-lime-300">Meet the author</p>
+                        <h2 class="mt-3 text-3xl font-black sm:text-4xl">isogie osibuamhe samuel</h2>
+                        <p class="mt-3 inline-flex rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-emerald-50">Full-Stack Developer</p>
+                        <div class="mt-8 space-y-3 border-t border-white/15 pt-6 text-sm text-emerald-50">
+                            <p class="flex items-center gap-3"><span aria-hidden="true">📍</span> Edo State, Nigeria</p>
+                            <p class="flex items-center gap-3"><span aria-hidden="true">🎓</span> Moat Academy Bootcamp</p>
+                            <p class="flex items-center gap-3"><span aria-hidden="true">💻</span> Web development and problem-solving</p>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-4 -right-3 -z-10 h-32 w-32 rounded-full bg-lime-200"></div>
+                </div>
+                <div class="self-center">
+                    <p class="text-sm font-extrabold uppercase tracking-[0.2em] text-emerald-700">The person behind the idea</p>
+                    <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Building with purpose, learning with every step</h2>
+                    <p class="mt-6 leading-8 text-slate-600">
+                        My name is Samuel.o.isogie, and I am from Edo State, Nigeria. I attended Moat Academy Bootcamp, where I developed my interest and skills in building software. I describe myself as a full-stack developer because I enjoy working on the different parts that help a web application function—from the interface people use to the server-side logic and data behind it.
+                    </p>
+                    <p class="mt-4 leading-8 text-slate-600">
+                        While developing NIGO, I have been learning how to connect pages, routes, database models, user sessions, forms, and marketplace workflows. I have worked through debugging errors, improving templates, and connecting the different user roles. Each challenge has been an opportunity to understand the application more deeply and improve my development skills.
+                    </p>
+                    <div class="mt-7 rounded-2xl border-l-4 border-emerald-500 bg-emerald-50 p-5">
+                        <p class="font-semibold leading-7 text-emerald-950">“I want to use technology to solve practical problems around me, especially the challenges faced by farmers and people who need access to fresh food.”</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why -->
+        <section class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
+            <div class="grid items-start gap-10 lg:grid-cols-2">
+                <div>
+                    <p class="text-sm font-extrabold uppercase tracking-[0.2em] text-emerald-700">Why I built NIGO</p>
+                    <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">It started close to home</h2>
+                    <p class="mt-6 leading-8 text-slate-600">
+                        My mother is a farmer, and I have many farmers around me. Seeing farming as part of everyday life helped me recognise that farmers need ways to reach customers, while people also need dependable ways to find fresh food. I wanted to build something that could help connect these sides.
+                    </p>
+                    <p class="mt-4 leading-8 text-slate-600">
+                        NIGO is my way of bringing my interest in technology together with a problem that matters to my community. My hope is that a platform like this can make it easier for farmers to present their products, for customers to discover local produce, and for transporters to take part in the delivery journey.
+                    </p>
+                </div>
+                <div class="rounded-[2rem] border border-emerald-100 bg-emerald-50 p-7 sm:p-9">
+                    <h3 class="text-xl font-extrabold text-emerald-950">The change I want to support</h3>
+                    <ul class="mt-6 space-y-5">
+                        <li class="flex gap-4"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 font-bold text-white">1</span><div><p class="font-bold text-slate-900">More connections</p><p class="mt-1 text-sm leading-6 text-slate-600">Help farmers and customers find one another through a shared digital platform.</p></div></li>
+                        <li class="flex gap-4"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 font-bold text-white">2</span><div><p class="font-bold text-slate-900">Better discovery of produce</p><p class="mt-1 text-sm leading-6 text-slate-600">Make farm products easier for customers to browse and consider buying.</p></div></li>
+                        <li class="flex gap-4"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 font-bold text-white">3</span><div><p class="font-bold text-slate-900">A connected delivery journey</p><p class="mt-1 text-sm leading-6 text-slate-600">Recognise transporters as an important part of getting orders to customers.</p></div></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="border-y border-slate-200 bg-slate-100/70">
+            <div class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
+                <div class="max-w-2xl">
+                    <p class="text-sm font-extrabold uppercase tracking-[0.2em] text-emerald-700">My development journey</p>
+                    <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Skills I have been developing through NIGO</h2>
+                    <p class="mt-4 leading-7 text-slate-600">Building this project has given me practical opportunities to learn, test, debug, and connect different parts of a web application.</p>
+                </div>
+                <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <article class="rounded-2xl border border-slate-200 bg-white p-6">
+                        <span class="text-2xl" aria-hidden="true">🐍</span><h3 class="mt-4 font-extrabold text-slate-900">Python & Flask</h3><p class="mt-2 text-sm leading-6 text-slate-600">Routes, request handling, sessions, templates, and application logic.</p>
+                    </article>
+                    <article class="rounded-2xl border border-slate-200 bg-white p-6">
+                        <span class="text-2xl" aria-hidden="true">🎨</span><h3 class="mt-4 font-extrabold text-slate-900">HTML & Tailwind CSS</h3><p class="mt-2 text-sm leading-6 text-slate-600">Responsive pages, Jinja templates, forms, dashboards, and interface styling.</p>
+                    </article>
+                    <article class="rounded-2xl border border-slate-200 bg-white p-6">
+                        <span class="text-2xl" aria-hidden="true">🗄️</span><h3 class="mt-4 font-extrabold text-slate-900">Databases & SQLAlchemy</h3><p class="mt-2 text-sm leading-6 text-slate-600">Models, relationships, data storage, and database troubleshooting.</p>
+                    </article>
+                    <article class="rounded-2xl border border-slate-200 bg-white p-6">
+                        <span class="text-2xl" aria-hidden="true">🧩</span><h3 class="mt-4 font-extrabold text-slate-900">Debugging & integration</h3><p class="mt-2 text-sm leading-6 text-slate-600">Understanding errors, connecting features, and improving the application step by step.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strengths and challenges -->
+        <section class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
+            <div class="grid gap-6 lg:grid-cols-2">
+                <article class="rounded-3xl border border-emerald-100 bg-white p-7 shadow-sm sm:p-9">
+                    <div class="flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-100 text-xl">✓</span><h2 class="text-2xl font-black text-slate-900">What makes NIGO promising</h2></div>
+                    <ul class="mt-6 space-y-3 text-slate-600">
+                        <li class="flex gap-3"><span class="font-black text-emerald-600">✓</span><span>It is inspired by a real community need and personal experience.</span></li>
+                        <li class="flex gap-3"><span class="font-black text-emerald-600">✓</span><span>It brings farmers, customers, and transporters into one concept.</span></li>
+                        <li class="flex gap-3"><span class="font-black text-emerald-600">✓</span><span>It can help customers discover farm products more conveniently.</span></li>
+                        <li class="flex gap-3"><span class="font-black text-emerald-600">✓</span><span>It provides a practical foundation for learning and future improvement.</span></li>
+                    </ul>
+                </article>
+                <article class="rounded-3xl border border-amber-200 bg-amber-50/60 p-7 shadow-sm sm:p-9">
+                    <div class="flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-xl">↗</span><h2 class="text-2xl font-black text-slate-900">Challenges and opportunities</h2></div>
+                    <p class="mt-3 text-sm leading-6 text-slate-600">Like any developing digital marketplace, NIGO has challenges to address as it grows. These are general considerations, not a claim that every issue is currently present.</p>
+                    <ul class="mt-5 space-y-3 text-slate-700">
+                        <li class="flex gap-3"><span class="font-black text-amber-700">•</span><span>Internet access and digital literacy may limit use in some rural communities.</span></li>
+                        <li class="flex gap-3"><span class="font-black text-amber-700">•</span><span>Fresh produce needs careful handling, reliable logistics, and clear delivery arrangements.</span></li>
+                        <li class="flex gap-3"><span class="font-black text-amber-700">•</span><span>Trust, product availability, pricing, and order communication need consistent attention.</span></li>
+                        <li class="flex gap-3"><span class="font-black text-amber-700">•</span><span>Security, testing, payment verification, and dependable deployment must be maintained as features are added.</span></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Mission -->
+        <section id="mission" class="scroll-mt-24 px-5 pb-16 lg:px-8 lg:pb-20">
+            <div class="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-emerald-900 px-7 py-12 text-center shadow-xl sm:px-12 sm:py-16">
+                <span class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-lime-300 text-3xl" aria-hidden="true">🤝</span>
+                <p class="mt-6 text-sm font-extrabold uppercase tracking-[0.22em] text-lime-300">Our mission</p>
+                <h2 class="mx-auto mt-4 max-w-3xl text-3xl font-black leading-tight text-white sm:text-4xl">Technology that connects people to farmers and fresh food.</h2>
+                <p class="mx-auto mt-5 max-w-2xl leading-7 text-emerald-100">NIGO represents my commitment to learning, building useful digital solutions, and exploring how technology can support agriculture and the people who depend on it.</p>
+                <a href="#about-nigo" class="mt-8 inline-flex rounded-full bg-lime-300 px-6 py-3 font-bold text-emerald-950 transition hover:bg-lime-200">Back to the Story ↑</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-emerald-100 bg-white">
+        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+            <p><span class="font-black text-emerald-800">NIGO</span> — Farm • Trade • Thrive</p>
+            <p>Designed with purpose by Samuel Shogi · Edo State, Nigeria</p>
+        </div>
+    </footer>
+</body>
+</html>

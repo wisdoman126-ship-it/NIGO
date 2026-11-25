@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Dashboard | NIGO</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nigu: {
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- MOBILE HEADER -->
+    <header class="lg:hidden fixed top-0 left-0 right-0 z-50
+                   h-16 bg-emerald-700 text-white
+                   flex items-center justify-between px-5">
+
+        <div class="flex items-center gap-2">
+            <div class="w-9 h-9 bg-white text-emerald-700
+                        rounded-lg flex items-center justify-center
+                        font-bold">
+                N
+            </div>
+
+            <span class="font-bold">NIGO</span>
+        </div>
+
+        <button id="menuButton"
+                type="button"
+                aria-label="Toggle navigation menu">
+            <i data-lucide="menu"></i>
+        </button>
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar"
+           class="fixed left-0 top-0 bottom-0 z-40
+                  w-72 bg-white border-r
+                  -translate-x-full lg:translate-x-0
+                  transition-transform duration-300">
+
+        <div class="h-20 border-b flex items-center gap-3 px-6">
+
+            <div class="w-11 h-11 bg-emerald-600 text-white
+                        rounded-xl flex items-center justify-center
+                        font-bold text-xl">
+                N
+            </div>
+
+            <div>
+                <h1 class="font-bold text-xl text-emerald-700">
+                    NIGO
+                </h1>
+
+                <p class="text-xs text-slate-400">
+                    Digital Agriculture
+                </p>
+            </div>
+
+        </div>
+
+        <div class="p-5">
+            <div class="bg-emerald-50 rounded-xl p-4
+                        flex items-center gap-3">
+
+                <div class="w-11 h-11 bg-emerald-600 text-white
+                            rounded-full flex items-center
+                            justify-center font-bold">
+                    C
+                </div>
+
+                <div>
+                    <p class="font-semibold">
+                        Customer
+                    </p>
+
+                    <p class="text-xs text-emerald-600">
+                        Customer Account
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="px-4 space-y-2">
+
+            <a href="{{ url_for('customer_dashboard') }}"
+               class="flex items-center gap-4 px-4 py-3
+                      rounded-xl bg-emerald-600 text-white">
+
+                <i data-lucide="layout-dashboard"></i>
+
+                <span class="hidden lg:block">
+                    Dashboard
+                </span>
+            </a>
+
+
+            <!-- MY CART -->
+            <!-- This link will be connected to the cart page later -->
+            <a href="{{url_for('mycart')}}"
+               class="flex items-center gap-4 px-4 py-3
+                      rounded-xl hover:bg-emerald-50">
+
+                <i data-lucide="shopping-cart"></i>
+
+                <span class="hidden lg:block">
+                    My Cart
+                </span>
+            </a>
+
+            <a href="{{ url_for('customer_orders') }}"
+               class="flex items-center gap-4 px-4 py-3
+                      rounded-xl hover:bg-emerald-50">
+
+                <i data-lucide="package-check"></i>
+
+                <span class="hidden lg:block">
+                    My Orders
+                </span>
+            </a>
+
+            <!-- LOGOUT -->
+            <form action="{{ url_for('logout') }}" method="POST">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit"
+                        class="w-full flex items-center gap-4
+                               rounded-xl px-4 py-3
+                               text-red-600 hover:bg-red-50">
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Logout</span>
+                </button>
+
+            </form>
+
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="lg:ml-72 pt-20 lg:pt-0">
+
+        <div class="p-5 md:p-8">
+
+            <!-- FLASH MESSAGES -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    <div class="mb-5 space-y-2">
+
+                        {% for category, message in messages %}
+
+                            <p class="rounded-lg bg-emerald-50
+                                      border border-emerald-200
+                                      px-4 py-3 text-emerald-800">
+
+                                {{ message }}
+
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+            <!-- PAGE HEADING -->
+            <div class="mb-8">
+
+                <h1 class="text-emerald-600 font-medium text-lg">
+                    Welcome, {{ customer.cust_uname }}
+                </h1>
+
+                <h2 class="text-3xl font-bold mt-2">
+                    Customer Dashboard
+                </h2>
+
+                <p class="text-slate-500 mt-1">
+                    Find fresh products directly from Nigerian farmers.
+                </p>
+
+            </div>
+
+            <!-- SCH -->
+            <div class="bg-white border rounded-2xl p-5 mb-8">
+
+                <div class="relative">
+
+                    <i data-lucide="search"
+                       class="absolute left-4 top-3.5 text-slate-400">
+                    </i>
+
+                    <input id="searchProduct"
+                           type="text"
+                           placeholder="Search for maize, rice, tomatoes..."
+                           class="w-full border rounded-xl py-3 pl-12 pr-4
+                                  outline-none focus:ring-2
+                                  focus:ring-emerald-500">
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCTS -->
+            <section id="products">
+
+                <div class="mb-5">
+
+                    <h2 class="text-2xl font-bold text-slate-800">
+                        Available Products
+                    </h2>
+
+                    <p class="mt-1 text-slate-500">
+                        Browse products available from our farmers.
+                    </p>
+
+                </div>
+
+                {% if products %}
+
+                    <div id="productGrid"
+                         class="grid grid-cols-1 gap-6
+                                sm:grid-cols-2 lg:grid-cols-3">
+
+                        {% for product in products %}
+
+                            <div class="product overflow-hidden
+                                        rounded-xl bg-white shadow
+                                        hover:shadow-lg transition"
+                                 data-name="{{ product.product_name | lower }}">
+
+                                <!-- PRODUCT IMAGE -->
+                                {% set picture = product.pictures
+                                    | selectattr("is_primary")
+                                    | first %}
+
+                                {% if picture %}
+
+                                    <img
+                                        src="{{ url_for('static', filename=picture.image_url) }}"
+                                        alt="{{ product.product_name }}"
+                                        class="h-48 w-full object-cover">
+
+                                {% else %}
+
+                                    <div class="h-48 w-full bg-emerald-50
+                                                flex items-center justify-center">
+
+                                        <i data-lucide="image"
+                                           class="w-12 h-12 text-emerald-300">
+                                        </i>
+
+                                    </div>
+
+                                {% endif %}
+
+                                <!-- PRODUCT DETAILS -->
+                                <div class="p-4">
+
+                                    <h3 class="text-lg font-bold
+                                               text-emerald-800">
+
+                                        {{ product.product_name }}
+
+                                    </h3>
+
+                                    <p class="mt-2 text-gray-600">
+
+                                        {{ product.description }}
+
+                                    </p>
+
+                                    <p class="mt-2 font-semibold
+                                              text-emerald-700">
+
+                                        ₦{{ "%.2f"|format(product.price) }}
+
+                                    </p>
+
+                                    <p class="mt-1 text-sm text-gray-500">
+                                        Available quantity: {{ available_quantities[product.product_id] }}
+                                    </p>
+
+                                    <p class="mt-1 text-sm text-gray-600">
+                                        Product location: {{ product.location or product.farmer.fam_address }}
+                                    </p>
+
+                                    <!-- ADD TO CART -->
+                                    <form
+                                        action="{{ url_for('add_cart', product_id=product.product_id) }}"
+                                        method="POST"
+                                        class="mt-4">
+
+                                        <input
+                                            type="hidden"
+                                            name="csrf_token"
+                                            value="{{ csrf_token() }}">
+
+                                        <button
+                                            type="submit"
+                                            {% if available_quantities[product.product_id] <= 0 %}disabled{% endif %}
+                                            class="w-full rounded-lg bg-emerald-600
+                                                   px-4 py-3 font-semibold text-white
+                                                   hover:bg-emerald-700
+                                                   disabled:cursor-not-allowed
+                                                   disabled:bg-gray-400">
+
+                                            {% if available_quantities[product.product_id] > 0 %}
+
+                                                Add to Cart
+
+                                            {% else %}
+
+                                                Out of Stock
+
+                                            {% endif %}
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <p class="rounded-lg bg-white border p-6 text-gray-600">
+                        No products available yet.
+                    </p>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        lucide.createIcons();
+
+        // MOBILE MENU
+        const menuButton = document.getElementById("menuButton");
+        const sidebar = document.getElementById("sidebar");
+
+        menuButton.addEventListener("click", () => {
+
+            sidebar.classList.toggle("-translate-x-full");
+
+        });
+
+        // SEARCH PRODUCTS
+        const search = document.getElementById("searchProduct");
+
+        search.addEventListener("input", () => {
+
+            const value = search.value.toLowerCase().trim();
+
+            document.querySelectorAll(".product").forEach(product => {
+
+                const name = product.dataset.name || "";
+
+                if (name.includes(value)) {
+
+                    product.classList.remove("hidden");
+
+                } else {
+
+                    product.classList.add("hidden");
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

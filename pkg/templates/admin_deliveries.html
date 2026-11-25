@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIGO | Delivery Confirmations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+    <nav class="bg-emerald-900 px-6 py-4 text-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <a href="{{ url_for('admin_dashboard') }}" class="text-xl font-bold">NIGO | Admin</a>
+            <a href="{{ url_for('admin_dashboard') }}" class="rounded bg-white px-4 py-2 text-emerald-900">
+                Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <main class="mx-auto max-w-7xl px-4 py-8">
+        <h1 class="mb-2 text-3xl font-bold text-emerald-900">Delivery confirmations</h1>
+        <p class="mb-6 text-slate-600">Orders are completed only after the transporter, customer, and every farmer confirm.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="mb-4 rounded-lg bg-emerald-100 p-3 text-emerald-900">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="space-y-5">
+            {% for update in delivery_updates %}
+                {% set order = update.order %}
+                <section class="rounded-xl border bg-white p-5 shadow-sm">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <h2 class="text-xl font-bold text-emerald-900">Order #{{ order.order_id }}</h2>
+                            <p class="mt-1 text-sm text-slate-600">
+                                Customer: {{ order.customer.cust_fname }} {{ order.customer.cust_lname }}
+                                · Transporter: {{ order.transporter.trans_fname }} {{ order.transporter.trans_lname }}
+                            </p>
+                            <p class="mt-1 text-sm text-slate-600">Destination: {{ order.delivery_address }}</p>
+                        </div>
+                        <span class="rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold">
+                            {{ order.status|capitalize }}
+                        </span>
+                    </div>
+
+                    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        <div class="rounded-lg border p-3">
+                            <p class="font-semibold">Transporter</p>
+                            {% if update.transporter_confirmed %}
+                                <p class="text-sm text-emerald-700">Reported delivery</p>
+                                {% for confirmation in update.confirmations %}
+                                    {% if confirmation.confirmer_type == "transporter" and confirmation.confirmer_id == order.transporter_id %}
+                                        <time class="text-xs text-slate-500">{{ confirmation.confirmed_at.strftime('%d %b %Y %H:%M') }}</time>
+                                    {% endif %}
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-sm text-amber-700">Awaiting delivery report</p>
+                            {% endif %}
+                        </div>
+                        <div class="rounded-lg border p-3">
+                            <p class="font-semibold">Customer</p>
+                            {% if update.customer_confirmed %}
+                                <p class="text-sm text-emerald-700">Confirmed receipt</p>
+                                {% for confirmation in update.confirmations %}
+                                    {% if confirmation.confirmer_type == "customer" and confirmation.confirmer_id == order.customer_id %}
+                                        <time class="text-xs text-slate-500">{{ confirmation.confirmed_at.strftime('%d %b %Y %H:%M') }}</time>
+                                    {% endif %}
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-sm text-amber-700">Awaiting receipt confirmation</p>
+                            {% endif %}
+                        </div>
+                        {% for farmer in update.farmer_confirmations %}
+                            <div class="rounded-lg border p-3">
+                                <p class="font-semibold">{{ farmer.name }}</p>
+                                {% if farmer.confirmed %}
+                                    <p class="text-sm text-emerald-700">Confirmed product handoff</p>
+                                    <time class="text-xs text-slate-500">{{ farmer.confirmed_at.strftime('%d %b %Y %H:%M') }}</time>
+                                {% else %}
+                                    <p class="text-sm text-amber-700">Awaiting handoff confirmation</p>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% else %}
+                <div class="rounded-xl border bg-white p-10 text-center text-slate-600">
+                    No active or completed deliveries to monitor.
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

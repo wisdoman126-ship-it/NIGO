@@ -1,0 +1,1071 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NIGO Registration</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Flowbite -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
+        rel="stylesheet"
+    />
+
+</head>
+
+
+<body class="min-h-screen bg-emerald-950">
+
+    
+   <nav class="bg-emerald-900 fixed w-full z-20 top-0 start-0 border-b border-default  ">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+    <a href="https://flowbite.com/" class="flex items-center space-x-3 rtl:space-x-reverse">
+         <img src="{{ url_for('static', filename='images/logo.png') }}" class="h-15 w-30" alt="nigo digital logo picture" >
+         
+
+        <span class="self-center text-xl text-white text-heading font-semibold whitespace-nowrap">DIGITAL</span><span class="self-center text-xl text-emerald-400 text-heading font-semibold whitespace-nowrap">agriculture</span>
+    </a>
+    <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary" aria-controls="navbar-default" aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/></svg>
+    </button>
+    <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+      <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
+        <li>
+          <a href="{{ url_for('homepage') }}" class="block py-2 px-3 text-white bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0" aria-current="page">Home</a>
+        </li>
+        <li>
+          <a href="{{ url_for('about') }}" class="block py-2 px-3 text-emerald-400 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">About</a>
+        </li>
+        <li>
+          <a href="{{ url_for('services') }}" class="block py-2 px-3 text-white text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Services</a>
+        </li>
+        <li>
+          <a href="{{ url_for('register_customer') }}" class="block py-2 px-3 text-heading text-emerald-400 rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">register</a>
+        </li>
+       
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+
+<!-- ================================================= -->
+<!-- HEADER -->
+<!-- ================================================= -->
+
+<header class="bg-gray-950 border-b-2 border-emerald-700 ">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
+                py-8 text-center mt-4 ">
+
+        <div class="flex justify-center items-centers  ">
+
+            <div class="w-14 h-10 sm:w-16 sm:h-16
+                        flex items-center justify-center
+                        text-2xl sm:text-3xl
+                        font-bold shadow-lg  ">
+
+                
+
+            </div>
+
+        </div>
+
+
+        <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl
+                   text-emerald-500
+                   font-bold
+                   font-mono
+                   hover:text-emerald-400
+                   transition duration-300">
+
+            REGISTRATION FORM FOR
+            <span class="text-white">
+                N.I.G.O USERS
+            </span>
+
+        </h1>
+
+
+        <p class="text-gray-400 mt-3
+                  text-sm sm:text-base">
+
+            Join the NIGO Digital Agriculture community
+
+        </p>
+
+    </div>
+
+</header>
+
+
+<!-- ================================================= -->
+<!-- REGISTRATION CONTAINER -->
+<!-- ================================================= -->
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
+            py-8 sm:py-10 lg:py-12">
+
+
+    <!--
+        1 column on mobile
+        2 columns on medium screens
+    -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2
+                gap-6 lg:gap-8">
+
+
+        <!-- ================================================= -->
+        <!-- FARMER -->
+        <!-- ================================================= -->
+
+        <div class="bg-gray-950
+                    border-2 border-emerald-800
+                    rounded-2xl
+                    p-5 sm:p-7
+                    shadow-xl
+                    hover:border-emerald-500
+                    transition duration-300">
+
+
+            <!-- CARD HEADER -->
+
+            <div class="text-center mb-7">
+
+                <div class="mx-auto mb-4
+                            w-14 h-14
+                            rounded-full
+                            bg-emerald-900
+                            text-emerald-400
+                            flex items-center justify-center
+                            text-2xl">
+
+                    🌾
+
+                </div>
+
+
+                <h2 class="text-2xl sm:text-3xl
+                           font-bold
+                           text-emerald-400">
+
+                    Farmer Registration
+
+                </h2>
+
+
+                <p class="text-gray-400 text-sm mt-2">
+
+                    Register your farm and sell
+                    agricultural products.
+
+                </p>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <form action="{{ url_for('farmer_register') }}" 
+                  method="POST"
+                  class="space-y-4">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+
+            <div class="mb-4 rounded-lg p-3 text-center
+                {% if category == 'success' %}
+                    bg-green-100 text-green-700
+                {% elif category == 'danger' %}
+                    bg-red-100 text-red-700
+                {% else %}
+                    bg-yellow-100 text-yellow-700
+                {% endif %}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+                <!-- ROLE -->
+
+                 <input type="hidden"
+                       name="role"
+                       value="farmer"> 
+
+
+                <!-- FIRST NAME -->
+
+                <div>
+
+                    <label
+                        class="block text-emerald-400
+                               font-medium mb-2">
+
+                        First Name
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="famfname"
+                        placeholder="Enter your first name"
+                        required
+                        class="w-full
+                               bg-gray-900
+                               border border-gray-700
+                               text-white
+                               rounded-xl
+                               px-4 py-3
+                               outline-none
+                               focus:border-emerald-500
+                               focus:ring-2
+                               focus:ring-emerald-500/30">
+
+                </div>
+
+
+                <!-- LAST NAME -->
+
+                <div>
+
+                    <label
+                        class="block text-emerald-400
+                               font-medium mb-2">
+
+                        Last Name
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="famlname"
+                        placeholder="Enter your last name"
+                        required
+                        class="w-full
+                               bg-gray-900
+                               border border-gray-700
+                               text-white
+                               rounded-xl
+                               px-4 py-3
+                               outline-none
+                               focus:border-emerald-500
+                               focus:ring-2
+                               focus:ring-emerald-500/30">
+
+                </div>
+
+                <div>
+
+                    <label
+                        class="block text-emerald-400
+                               font-medium mb-2">
+
+                        username
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="famusername"
+                        placeholder="Enter your username"
+                        required
+                        class="w-full
+                               bg-gray-900
+                               border border-gray-700
+                               text-white
+                               rounded-xl
+                               px-4 py-3
+                               outline-none
+                               focus:border-emerald-500
+                               focus:ring-2
+                               focus:ring-emerald-500/30">
+
+                </div>
+
+                <!-- USERNAME -->
+
+             
+
+
+                <!-- EMAIL -->
+
+                <div>
+
+                    <label
+                        class="block text-emerald-400
+                               font-medium mb-2">
+
+                        Email Address
+
+                    </label>
+
+                    <input
+                        type="email"
+                        name="famemail"
+                        placeholder="Enter your email address"
+                        required
+                        class="w-full
+                               bg-gray-900
+                               border border-gray-700
+                               text-white
+                               rounded-xl
+                               px-4 py-3
+                               outline-none
+                               focus:border-emerald-500
+                               focus:ring-2
+                               focus:ring-emerald-500/30">
+
+                </div>
+                <div>
+
+                    <label
+                        class="block text-emerald-400
+                               font-medium mb-2">
+
+                        phone number
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="famphone"
+                        placeholder="Enter your phonenumber"
+                        required
+                        class="w-full
+                               bg-gray-900
+                               border border-gray-700
+                               text-white
+                               rounded-xl
+                               px-4 py-3
+                               outline-none
+                               focus:border-emerald-500
+                               focus:ring-2
+                               focus:ring-emerald-500/30">
+
+                </div>
+                <div>
+
+                    <label
+                        class="block text-emerald-400
+                               font-medium mb-2">
+
+                        address of the fam
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="famaddress"
+                        placeholder="Enter your address"
+                        required
+                        class="w-full
+                               bg-gray-900
+                               border border-gray-700
+                               text-white
+                               rounded-xl
+                               px-4 py-3
+                               outline-none
+                               focus:border-emerald-500
+                               focus:ring-2
+                               focus:ring-emerald-500/30">
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div>
+
+                    <label
+                        class="block text-emerald-400
+                               font-medium mb-2">
+
+                        Create Password
+
+                    </label>
+
+                    <input
+                        type="password"
+                        name="fampass"
+                        class="password w-full
+                               bg-gray-900
+                               border border-gray-700
+                               text-white
+                               rounded-xl
+                               px-4 py-3
+                               outline-none
+                               focus:border-emerald-500
+                               focus:ring-2
+                               focus:ring-emerald-500/30"
+                        placeholder="At least 7 characters"
+                        minlength="7"
+                        required>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div>
+
+                    <label
+                        class="block text-emerald-400
+                               font-medium mb-2">
+
+                        Confirm Password
+
+                    </label>
+
+                    <input
+                        type="password"
+                        name="famconfirmpassword"
+                        class="confirmPassword w-full
+                               bg-gray-900
+                               border border-gray-700
+                               text-white
+                               rounded-xl
+                               px-4 py-3
+                               outline-none
+                               focus:border-emerald-500
+                               focus:ring-2
+                               focus:ring-emerald-500/30"
+                        placeholder="Confirm your password"
+                        required>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="w-full
+                           bg-emerald-600
+                           hover:bg-emerald-700
+                           text-white
+                           font-semibold
+                           py-3
+                           rounded-xl
+                           transition duration-300
+                           mt-2">
+
+                    Register as Farmer
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- CUSTOMER -->
+        <!-- ================================================= -->
+
+        <div class="bg-gray-950
+                    border-2 border-emerald-800
+                    rounded-2xl
+                    p-5 sm:p-7
+                    shadow-xl
+                    hover:border-emerald-500
+                    transition duration-300">
+
+
+            <div class="text-center mb-7">
+
+                <div class="mx-auto mb-4
+                            w-14 h-14
+                            rounded-full
+                            bg-emerald-900
+                            text-emerald-400
+                            flex items-center justify-center
+                            text-2xl">
+
+                    🛒
+
+                </div>
+
+
+                <h2 class="text-2xl sm:text-3xl
+                           font-bold
+                           text-emerald-400">
+
+                    Customer Registration
+
+                </h2>
+
+
+                <p class="text-gray-400 text-sm mt-2">
+
+                    Shop for fresh products directly
+                    from Nigerian farmers.
+
+                </p>
+
+            </div>
+
+
+            <form action="/register"
+                  method="POST" 
+                  class="space-y-4">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+
+            <div class="mb-4 rounded-lg p-3 text-center
+                {% if category == 'success' %}
+                    bg-green-100 text-green-700
+                {% elif category == 'danger' %}
+                    bg-red-100 text-red-700
+                {% else %}
+                    bg-yellow-100 text-yellow-700
+                {% endif %}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+
+                 <input type="hidden"
+                       name="role"
+                       value="customer"> 
+
+
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        First Name
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="custfirstname"
+                        placeholder="Enter your first name"
+                        required
+                        class="input">
+
+                </div>
+
+
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        Last Name
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="custlastname"
+                        placeholder="Enter your last name"
+                        required
+                        class="input">
+
+                </div>
+
+
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        Username
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="custusername"
+                        placeholder="Enter your username"
+                        required
+                        class="input">
+
+                </div>
+
+
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        Email Address
+
+                    </label>
+
+                    <input
+                        type="email"
+                        name="custemail"
+                        placeholder="Enter your email address"
+                        required
+                        class="input">
+
+                </div>
+                
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        customers phone number
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="custphone"
+                        placeholder="enter your phone number"
+                        minlength="7"
+                        required
+                        class="input">
+
+                </div>
+
+<div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        customers address
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="custaddress"
+                        placeholder="enter your home address"
+                        minlength="7"
+                        required
+                        class="input">
+
+                </div>
+
+
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        Create Password
+
+                    </label>
+
+                    <input
+                        type="password"
+                        name="custpassword"
+                        placeholder="At least 7 characters"
+                        minlength="7"
+                        required
+                        class="input">
+
+                </div>
+
+
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        Confirm Password
+
+                    </label>
+
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        placeholder="Confirm your password"
+                        required
+                        class="input">
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="w-full
+                           bg-emerald-600
+                           hover:bg-emerald-700
+                           text-white
+                           font-semibold
+                           py-3
+                           rounded-xl
+                           transition duration-300">
+
+                    Register as Customer
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- TRANSPORTER -->
+        <!-- ================================================= -->
+
+        <div class="bg-gray-950
+                    border-2 border-emerald-800
+                    rounded-2xl
+                    p-5 sm:p-7
+                    shadow-xl
+                    hover:border-emerald-500
+                    transition duration-300">
+
+
+            <div class="text-center mb-7">
+
+                <div class="mx-auto mb-4
+                            w-14 h-14
+                            rounded-full
+                            bg-emerald-900
+                            text-emerald-400
+                            flex items-center justify-center
+                            text-2xl">
+
+                    🚚
+
+                </div>
+
+
+                <h2 class="text-2xl sm:text-3xl
+                           font-bold
+                           text-emerald-400">
+
+                    Transporter Registration
+
+                </h2>
+
+
+                <p class="text-gray-400 text-sm mt-2">
+
+                    Join NIG0 and help deliver agricultural
+                    products to customers.
+
+                </p>
+
+            </div>
+
+
+            <form action="{{ url_for('register_transporter') }}"
+
+                  method="POST"
+                  class="space-y-4">
+                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  
+                {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+
+            <div class="mb-4 rounded-lg p-3 text-center
+                {% if category == 'success' %}
+                    bg-green-100 text-green-700
+                {% elif category == 'danger' %}
+                    bg-red-100 text-red-700
+                {% else %}
+                    bg-yellow-100 text-yellow-700
+                {% endif %}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+                
+
+
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        First Name
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="transfirstname"
+                        placeholder="Enter your first name"
+                        required
+                        >
+
+                </div>
+
+
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        Last Name
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="translastname"
+                        placeholder="Enter your last name"
+                        required
+                        >
+
+                </div>
+
+
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        Username
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="transusername"
+                        placeholder="Enter your username"
+                        required
+                        >
+
+                </div>
+
+
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        Email Address
+
+                    </label>
+
+                    <input
+                        type="email"
+                        name="transemail"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                </div>
+                
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        transporters phone
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="transphone"
+                        placeholder="Enter your phone number"
+                        required>
+                        
+
+                </div>
+                 <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        transporters address
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="transaddress"
+                        placeholder="Enter your home address"
+                        required>
+                        
+
+                </div>
+                
+
+
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        Create Password
+
+                    </label>
+
+                    <input
+                        type="password"
+                        name="transpassword"
+                        placeholder="At least 7 characters"
+                        minlength="7"
+                        required>
+                        
+
+                </div>
+
+
+                <div>
+
+                    <label class="block text-emerald-400
+                                  font-medium mb-2">
+
+                        Confirm Password
+
+                    </label>
+
+                    <input
+                        type="password"
+                        name="transconfirm_password"
+                        placeholder="Confirm your password"
+                        required>
+                        
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="w-full
+                           bg-emerald-600
+                           hover:bg-emerald-700
+                           text-white
+                           font-semibold
+                           py-3
+                           rounded-xl
+                           transition duration-300">
+
+                    Register as Transporter
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+    <!-- LOGIN LINK -->
+
+    <section
+        class="relative isolate mt-10 overflow-hidden rounded-2xl border border-emerald-500/40 bg-cover bg-center px-6 py-10 shadow-2xl sm:px-10 sm:py-12"
+        style="background-image: url('{{ url_for('static', filename='images/bkregister.jpg') }}');"
+        aria-labelledby="registration-login-heading">
+        <div class="absolute inset-0 -z-10 bg-gradient-to-br from-emerald-950/95 via-emerald-950/80 to-slate-950/90"></div>
+        <div class="relative mx-auto max-w-3xl text-center">
+            <p class="text-sm font-bold uppercase tracking-[0.25em] text-emerald-300">
+                Welcome back
+            </p>
+            <h2 id="registration-login-heading" class="mt-2 text-2xl font-bold text-white sm:text-3xl">
+                Already have an account?
+            </h2>
+            <p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-emerald-50/90 sm:text-base">
+                Sign in to continue to your NIGO dashboard. Choose the account type you registered with.
+            </p>
+            <div class="mt-7 grid gap-3 sm:grid-cols-3">
+                <a href="{{ url_for('login_farmer') }}"
+                   class="rounded-xl border border-white/30 bg-white/10 px-4 py-3 font-semibold text-white shadow-lg backdrop-blur transition hover:border-emerald-300 hover:bg-emerald-600/80 focus:outline-none focus:ring-2 focus:ring-emerald-200 focus:ring-offset-2 focus:ring-offset-emerald-950">
+                    Farmer login
+                </a>
+                <a href="{{ url_for('login_customer') }}"
+                   class="rounded-xl border border-white/30 bg-white/10 px-4 py-3 font-semibold text-white shadow-lg backdrop-blur transition hover:border-emerald-300 hover:bg-emerald-600/80 focus:outline-none focus:ring-2 focus:ring-emerald-200 focus:ring-offset-2 focus:ring-offset-emerald-950">
+                    Customer login
+                </a>
+                <a href="{{ url_for('login_transporter') }}"
+                   class="rounded-xl border border-white/30 bg-white/10 px-4 py-3 font-semibold text-white shadow-lg backdrop-blur transition hover:border-emerald-300 hover:bg-emerald-600/80 focus:outline-none focus:ring-2 focus:ring-emerald-200 focus:ring-offset-2 focus:ring-offset-emerald-950">
+                    Transporter login
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+<!-- ================================================= -->
+<!--  JAVASCRIPT -->
+<!-- ================================================= -->
+
+<script>
+
+    // Check that password and confirmation match
+
+     const forms = document.querySelectorAll("form");
+
+    forms.forEach(form => {
+
+        form.addEventListener("submit", function(event) {
+
+            const password =
+                form.querySelector(
+                    'input[name="password"]'
+                );
+
+            const confirmPassword =
+                form.querySelector(
+                    'input[name="confirm_password"]'
+                );
+
+            if (password.value !== confirmPassword.value) {
+
+                event.preventDefault();
+
+                alert("Passwords do not match.");
+
+                confirmPassword.focus();
+
+            }
+
+        });
+
+    });   
+
+</script>
+
+
+<!-- FLOWBITE JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Cart | NIGO</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gray-50 text-gray-800">
+
+    <nav class="bg-emerald-800 px-6 py-4 text-white">
+        <div class="mx-auto flex max-w-6xl items-center justify-between">
+            <a href="{{ url_for('customer_dashboard') }}"
+               class="text-2xl font-bold">
+                NIGO
+            </a>
+
+            <a href="{{ url_for('customer_dashboard') }}"
+               class="rounded-lg bg-white px-4 py-2 font-semibold text-emerald-800">
+                Continue Shopping
+            </a>
+        </div>
+    </nav>
+
+    <main class="mx-auto max-w-6xl px-4 py-10">
+
+        <h1 class="mb-2 text-3xl font-bold text-emerald-800">
+            My Shopping Cart
+        </h1>
+
+        <p class="mb-8 text-gray-600">
+            Review the products you have added to your cart.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="mb-4 rounded-lg bg-emerald-100 p-3 text-emerald-800">
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if cart_products %}
+
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+
+                <!-- CART PRODUCTS -->
+                <div class="space-y-5 lg:col-span-2">
+
+                    {% for item in cart_products %}
+
+                        {% set product = item.product %}
+
+                        <div class="flex flex-col gap-5 rounded-xl border bg-white p-5 shadow-sm sm:flex-row">
+
+                            <!-- Product image, if available -->
+                            {% if product.pictures and product.pictures|length > 0 %}
+
+                                {% set primary_image = namespace(url=product.pictures[0].image_url) %}
+
+                                {% for picture in product.pictures %}
+                                    {% if picture.is_primary %}
+                                        {% set primary_image.url = picture.image_url %}
+                                    {% endif %}
+                                {% endfor %}
+
+                                <img
+                                    src="{{ url_for('static', filename=primary_image.url) }}"
+                                    alt="{{ product.product_name }}"
+                                    class="h-32 w-full rounded-lg object-cover sm:w-36">
+
+                            {% else %}
+
+                                <div class="flex h-32 w-full items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 sm:w-36">
+                                    No image
+                                </div>
+
+                            {% endif %}
+
+                            <!-- Product information -->
+                            <div class="flex flex-1 flex-col justify-between">
+
+                                <div>
+                                    <h2 class="text-xl font-bold text-gray-800">
+                                        {{ product.product_name }}
+                                    </h2>
+
+                                    <p class="mt-1 text-sm text-gray-500">
+                                        Location: {{ product.location or product.farmer.fam_address }}
+                                    </p>
+
+                                    <p class="mt-2 font-semibold text-emerald-700">
+                                        ₦{{ "%.2f"|format(product.price|float) }}
+                                    </p>
+                                </div>
+
+                                <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+
+                                    <p class="text-gray-600">
+                                        Quantity:
+                                        <span class="font-semibold text-gray-800">
+                                            {{ item.quantity }}
+                                        </span>
+                                    </p>
+
+                                    <p class="font-bold text-gray-800">
+                                        Subtotal:
+                                        ₦{{ "%.2f"|format(item.subtotal) }}
+                                    </p>
+
+                                </div>
+
+                                <form action="{{ url_for('remove_cart_item', product_id=product.product_id) }}"
+                                      method="POST"
+                                      class="mt-3">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit"
+                                            class="rounded-lg border border-red-300 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50">
+                                        Remove item
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- ORDER SUMMARY -->
+                <aside class="h-fit rounded-xl border bg-white p-6 shadow-sm">
+
+                    <h2 class="mb-5 text-xl font-bold text-gray-800">
+                        Order Summary
+                    </h2>
+
+                    <form action="{{ url_for('clear_cart') }}" method="POST" class="mb-4">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit"
+                                class="w-full rounded-lg border border-red-300 px-4 py-2 font-semibold text-red-700 hover:bg-red-50">
+                            Clear cart
+                        </button>
+                    </form>
+
+                    <div class="mb-4 flex justify-between text-gray-600">
+                        <span>Total products</span>
+                        <span>{{ cart_products|length }}</span>
+                    </div>
+
+                    <div class="mb-5 flex justify-between border-t pt-4">
+                        <span class="font-bold text-gray-800">
+                            Total
+                        </span>
+
+                        <span class="text-xl font-bold text-emerald-700">
+                            ₦{{ "%.2f"|format(cart_total) }}
+                        </span>
+                    </div>
+
+                    <label for="delivery_address" class="mb-2 block text-sm font-semibold text-gray-700">
+                        Delivery location
+                    </label>
+                    <form action="{{ url_for('checkout') }}" method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <textarea
+                            id="delivery_address"
+                            name="delivery_address"
+                            required
+                            maxlength="255"
+                            rows="3"
+                            placeholder="Enter the full address where your order should be delivered"
+                            class="mb-4 w-full rounded-lg border border-gray-300 p-3 focus:border-emerald-600 focus:outline-none"></textarea>
+                        <button
+                            type="submit"
+                            class="w-full rounded-lg bg-emerald-600 px-5 py-3 font-semibold text-white hover:bg-emerald-700">
+                            Submit order for delivery quote
+                        </button>
+                    </form>
+
+                    <p class="mt-3 text-center text-sm text-gray-500">
+                        The admin will set the delivery fee. Pay for your order from My Orders.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        {% else %}
+
+            <div class="rounded-xl border bg-white px-6 py-16 text-center shadow-sm">
+
+                <h2 class="mb-3 text-2xl font-bold text-gray-800">
+                    Your cart is empty
+                </h2>
+
+                <p class="mb-6 text-gray-600">
+                    Browse products from Nigerian farmers and add items to your cart.
+                </p>
+
+                <a href="{{ url_for('customer_dashboard') }}"
+                   class="inline-block rounded-lg bg-emerald-600 px-6 py-3 font-semibold text-white hover:bg-emerald-700">
+                    Start Shopping
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

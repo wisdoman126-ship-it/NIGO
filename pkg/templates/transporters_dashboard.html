@@ -1,0 +1,889 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Transporter Dashboard | NIGO</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nigu: {
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+
+<body class="bg-slate-50 text-slate-800">
+
+
+<!-- MOBILE HEADER -->
+
+<header class="lg:hidden fixed top-0 left-0 right-0
+               z-50 h-16 bg-emerald-700
+               text-white flex items-center
+               justify-between px-5">
+
+    <div class="flex items-center gap-2">
+
+        <div class="w-9 h-9 bg-white
+                    text-emerald-700 rounded-lg
+                    flex items-center justify-center
+                    font-bold">
+
+            N
+
+        </div>
+
+        <span class="font-bold">
+            NIG0
+        </span>
+
+    </div>
+
+
+    <button id="menuButton">
+
+        <i data-lucide="menu"></i>
+
+    </button>
+
+</header>
+
+
+
+<!-- SIDEBAR -->
+
+<aside id="sidebar"
+       class="fixed left-0 top-0 bottom-0
+              z-40 w-72 bg-white border-r
+              -translate-x-full lg:translate-x-0
+              transition-transform">
+
+    <div class="h-20 border-b
+                flex items-center gap-3 px-6">
+
+        <div class="w-11 h-11 bg-emerald-600
+                    text-white rounded-xl
+                    flex items-center justify-center
+                    font-bold text-xl">
+
+            N
+
+        </div>
+
+        <div>
+
+            <h1 class="font-bold text-xl
+                       text-emerald-700">
+
+                NIGO
+
+            </h1>
+
+            <p class="text-xs text-slate-400">
+                Digital Agriculture
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="p-5">
+
+        <div class="bg-emerald-50
+                    rounded-xl p-4
+                    flex items-center gap-3">
+
+            <div class="w-11 h-11 bg-emerald-600
+                        text-white rounded-full
+                        flex items-center justify-center
+                        font-bold">
+
+                T
+
+            </div>
+
+            <div>
+
+                <p class="font-semibold">
+                    Transporter
+                </p>
+
+                <p class="text-xs text-emerald-600">
+                    Transporter Account
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <nav class="px-4 space-y-2">
+
+        <a href="{{ url_for('transporter_dashboard') }}"
+           class="flex items-center gap-4
+                  px-4 py-3 rounded-xl
+                  bg-emerald-600 text-white">
+
+            <i data-lucide="layout-dashboard"></i>
+
+            <span class="hidden lg:block">
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <a href="#available"
+           class="flex items-center gap-4
+                  px-4 py-3 rounded-xl
+                  hover:bg-emerald-50">
+
+            <i data-lucide="package-search"></i>
+
+            <span class="hidden lg:block">
+                Available Orders
+            </span>
+
+        </a>
+
+
+        <a href="#active"
+           class="flex items-center gap-4
+                  px-4 py-3 rounded-xl
+                  hover:bg-emerald-50">
+
+            <i data-lucide="truck"></i>
+
+            <span class="hidden lg:block">
+                Active Deliveries
+            </span>
+
+        </a>
+
+         <form action="{{url_for('transporter_logout')}}" method="POST">  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class=border rounded w-50 border-emerald-900 text-color-900 >logout</button></form>
+        <div class="border-t my-5"></div>
+
+
+        
+           
+
+        
+
+          
+
+        
+
+    </nav>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="lg:ml-72 pt-20 lg:pt-0">
+    <!-- FLASH MESSAGES -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    <div class="mb-5 space-y-2">
+
+                        {% for category, message in messages %}
+
+                            <p class="rounded-lg bg-emerald-50
+                                      border border-emerald-200
+                                      px-4 py-3 text-emerald-800">
+
+                                {{ message }}
+
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+    <div class="p-5 md:p-8">
+
+
+        <!-- HEADER -->
+
+        <div class="mb-8">
+
+            <p class="text-emerald-600 font-medium">
+                Welcome,{{transporter.trans_uname}} 👋
+            </p>
+
+            <h2 class="text-3xl font-bold">
+                Transporter Dashboard
+            </h2>
+
+            <p class="text-slate-500 mt-1">
+                Manage agricultural deliveries.
+            </p>
+
+        </div>
+
+
+        <section class="mb-8 grid gap-6 lg:grid-cols-2">
+            <div class="rounded-xl border bg-white p-5 shadow-sm">
+                <h3 class="mb-2 text-xl font-bold text-emerald-900">Payout bank account</h3>
+                <p class="mb-3 text-xs text-slate-500">Only you and authorized admins can view these details.</p>
+                {% if transporter.bank_account %}
+                    <p>{{ transporter.bank_account.bank_name }} · {{ transporter.bank_account.account_name }}</p>
+                    <p class="mb-4 text-sm text-slate-600">Account number: {{ transporter.bank_account.account_number }}</p>
+                {% else %}
+                    <p class="mb-4 text-sm text-slate-600">Save your bank details to receive delivery payouts.</p>
+                {% endif %}
+                <form action="{{ url_for('save_transporter_bank_account') }}" method="POST" class="space-y-3">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input name="bank_name" maxlength="100" required placeholder="Bank name" class="w-full rounded border p-3">
+                    <input name="account_name" maxlength="150" required placeholder="Account name" class="w-full rounded border p-3">
+                    <input name="account_number" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit account number" class="w-full rounded border p-3">
+                    <button class="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white">Save bank details</button>
+                </form>
+            </div>
+            <div class="rounded-xl border bg-white p-5 shadow-sm">
+                <h3 class="mb-3 text-xl font-bold text-emerald-900">Delivery payouts</h3>
+                {% for payout in payouts %}
+                    <div class="border-t py-3 text-sm">
+                        <p>Order #{{ payout.order_id }} · {{ payout.status|capitalize }}</p>
+                        <p>Gross ₦{{ "%.2f"|format(payout.gross_amount) }} · 5% fee ₦{{ "%.2f"|format(payout.commission_amount) }}</p>
+                        <p class="font-semibold">Net payout: ₦{{ "%.2f"|format(payout.net_amount) }}</p>
+                        {% if payout.status == "paid" %}
+                            <p>Transfer reference: {{ payout.external_reference }}</p>
+                        {% else %}
+                            <p class="text-amber-700">Awaiting admin bank transfer</p>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <p class="text-sm text-slate-600">Accepted paid deliveries will appear here.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="available" class="mb-8 rounded-2xl border bg-white p-6">
+            <h3 class="mb-4 text-xl font-bold">Available paid orders</h3>
+            <div class="space-y-4">
+                {% for order in available_orders %}
+                    <article class="rounded-xl border p-4">
+                        <h4 class="font-bold">Order #{{ order.order_id }}</h4>
+                        <p class="mt-1 text-sm text-slate-600">Customer: {{ order.customer.cust_fname }} {{ order.customer.cust_lname }}</p>
+                        <p class="mt-1"><span class="font-semibold">Delivery location:</span> {{ order.delivery_address }}</p>
+                        <ul class="mt-2 list-inside list-disc text-sm text-slate-600">
+                            {% for item in order.items %}
+                                <li>{{ item.quantity }} × {{ item.product.product_name }} — pickup: {{ item.product.farmer.fam_address }}</li>
+                            {% endfor %}
+                        </ul>
+                        <p class="mt-2 font-semibold text-emerald-700">Delivery payout before 5% fee: ₦{{ "%.2f"|format(order.delivery_fee) }}</p>
+                        <div class="mt-3 flex flex-wrap gap-3">
+                            <form action="{{ url_for('accept_order', order_id=order.order_id) }}" method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white">Accept delivery</button>
+                            </form>
+                            <form action="{{ url_for('decline_order', order_id=order.order_id) }}" method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="rounded-lg border border-red-300 px-4 py-2 font-semibold text-red-700">Decline</button>
+                            </form>
+                        </div>
+                    </article>
+                {% else %}
+                    <p class="text-slate-600">There are no paid orders available right now.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="active" class="mb-8 rounded-2xl border bg-white p-6">
+            <h3 class="mb-4 text-xl font-bold">Accepted deliveries</h3>
+            <div class="space-y-4">
+                {% for order in assigned_orders %}
+                    <article class="rounded-xl border p-4">
+                        <div class="flex flex-wrap justify-between gap-2">
+                            <h4 class="font-bold">Order #{{ order.order_id }} · {{ order.status|capitalize }}</h4>
+                            <span class="font-semibold text-emerald-700">₦{{ "%.2f"|format(order.delivery_fee) }} delivery fee</span>
+                        </div>
+                        <p class="mt-2"><span class="font-semibold">Customer destination:</span> {{ order.delivery_address }}</p>
+                        <ul class="mt-2 list-inside list-disc text-sm text-slate-600">
+                            {% for item in order.items %}
+                                <li>{{ item.quantity }} × {{ item.product.product_name }} — pickup: {{ item.product.farmer.fam_address }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% set transporter_reported = order.delivery_confirmations
+                            |selectattr("confirmer_type", "equalto", "transporter")
+                            |selectattr("confirmer_id", "equalto", transporter.trans_id)
+                            |list %}
+                        {% if transporter_reported %}
+                            <p class="mt-3 font-semibold text-emerald-700">
+                                Delivery report submitted on
+                                {{ transporter_reported[0].confirmed_at.strftime('%d %b %Y %H:%M') }}.
+                            </p>
+                        {% elif order.status == "processing" and farmer_handoffs.get(order.order_id) %}
+                            <form action="{{ url_for('confirm_delivery_delivered', order_id=order.order_id) }}" method="POST" class="mt-3">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white">
+                                    Report delivered to customer
+                                </button>
+                            </form>
+                        {% elif order.status == "processing" %}
+                            <p class="mt-3 text-sm text-amber-700">
+                                Waiting for every farmer to confirm product handoff before you can report delivery.
+                            </p>
+                        {% endif %}
+                    </article>
+                {% else %}
+                    <p class="text-slate-600">You have not accepted any deliveries.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+
+        <div class="hidden grid grid-cols-2
+                    lg:grid-cols-4 gap-4 mb-8">
+
+            <div class="bg-white border
+                        rounded-2xl p-5">
+
+                <p class="text-sm text-slate-500">
+                    Available
+                </p>
+
+                <h3 class="text-3xl font-bold mt-2">
+                    18
+                </h3>
+
+            </div>
+
+
+            <div class="bg-white border
+                        rounded-2xl p-5">
+
+                <p class="text-sm text-slate-500">
+                    Active
+                </p>
+
+                <h3 class="text-3xl font-bold mt-2">
+                    4
+                </h3>
+
+            </div>
+
+
+            <div class="bg-white border
+                        rounded-2xl p-5">
+
+                <p class="text-sm text-slate-500">
+                    Completed
+                </p>
+
+                <h3 class="text-3xl font-bold mt-2">
+                    72
+                </h3>
+
+            </div>
+
+
+            <div class="bg-white border
+                        rounded-2xl p-5">
+
+                <p class="text-sm text-slate-500">
+                    Earnings
+                </p>
+
+                <h3 class="text-2xl font-bold mt-2">
+                    ₦320,000
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- AVAILABLE DELIVERIES -->
+
+        <section id="available-placeholder"
+                 class="hidden bg-white border
+                        rounded-2xl p-6 mb-8">
+
+            <div class="flex items-center
+                        justify-between mb-6">
+
+                <div>
+
+                    <h3 class="text-xl font-bold">
+                        Available Deliveries
+                    </h3>
+
+                    <p class="text-sm text-slate-500">
+                        Orders waiting for transportation.
+                    </p>
+
+                </div>
+
+                <i data-lucide="truck"
+                   class="text-emerald-600"></i>
+
+            </div>
+
+
+            <div class="space-y-5">
+
+
+                <!-- DELIVERY ONE -->
+
+                <div class="border rounded-2xl p-5">
+
+                    <div class="flex flex-col
+                                lg:flex-row
+                                lg:justify-between
+                                gap-5">
+
+                        <div>
+
+                            <div class="flex items-center gap-2">
+
+                                <span class="w-3 h-3
+                                             bg-orange-400
+                                             rounded-full"></span>
+
+                                <h4 class="font-bold">
+                                    Order #NG1045
+                                </h4>
+
+                            </div>
+
+
+                            <div class="mt-4
+                                        space-y-3
+                                        text-sm">
+
+                                <p>
+                                    <span class="text-slate-500">
+                                        Pickup:
+                                    </span>
+
+                                    <b>
+                                        Ogun Farm
+                                    </b>
+                                </p>
+
+
+                                <p>
+                                    <span class="text-slate-500">
+                                        Product:
+                                    </span>
+
+                                    <b>
+                                        50kg Maize
+                                    </b>
+                                </p>
+
+
+                                <p>
+                                    <span class="text-slate-500">
+                                        Destination:
+                                    </span>
+
+                                    <b>
+                                        Ikeja, Lagos
+                                    </b>
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex
+                                    lg:flex-col
+                                    justify-between
+                                    lg:items-end
+                                    gap-3">
+
+                            <span class="font-bold
+                                         text-emerald-600">
+
+                                ₦12,000
+
+                            </span>
+
+
+                            <button class="acceptOrder
+                                           bg-emerald-600
+                                           hover:bg-emerald-700
+                                           text-white
+                                           px-5 py-3
+                                           rounded-xl">
+
+                                Accept Delivery
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DELIVERY TWO -->
+
+                <div class="border rounded-2xl p-5">
+
+                    <div class="flex flex-col
+                                lg:flex-row
+                                lg:justify-between
+                                gap-5">
+
+                        <div>
+
+                            <div class="flex items-center gap-2">
+
+                                <span class="w-3 h-3
+                                             bg-orange-400
+                                             rounded-full"></span>
+
+                                <h4 class="font-bold">
+                                    Order #NG1046
+                                </h4>
+
+                            </div>
+
+
+                            <div class="mt-4
+                                        space-y-3
+                                        text-sm">
+
+                                <p>
+                                    <span class="text-slate-500">
+                                        Pickup:
+                                    </span>
+
+                                    <b>
+                                        Benue Farm
+                                    </b>
+                                </p>
+
+
+                                <p>
+                                    <span class="text-slate-500">
+                                        Product:
+                                    </span>
+
+                                    <b>
+                                        Nigerian Rice
+                                    </b>
+                                </p>
+
+
+                                <p>
+                                    <span class="text-slate-500">
+                                        Destination:
+                                    </span>
+
+                                    <b>
+                                        Yaba, Lagos
+                                    </b>
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex
+                                    lg:flex-col
+                                    justify-between
+                                    lg:items-end
+                                    gap-3">
+
+                            <span class="font-bold
+                                         text-emerald-600">
+
+                                ₦20,000
+
+                            </span>
+
+
+                            <button class="acceptOrder
+                                           bg-emerald-600
+                                           text-white
+                                           px-5 py-3
+                                           rounded-xl">
+
+                                Accept Delivery
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTIVE DELIVERIES -->
+
+        <section id="active-placeholder"
+                 class="hidden bg-white border
+                        rounded-2xl p-6 mb-8">
+
+            <div class="flex items-center gap-3 mb-6">
+
+                <div class="w-11 h-11
+                            bg-emerald-100
+                            text-emerald-600
+                            rounded-xl
+                            flex items-center
+                            justify-center">
+
+                    <i data-lucide="truck"></i>
+
+                </div>
+
+                <div>
+
+                    <h3 class="text-xl font-bold">
+                        Active Deliveries
+                    </h3>
+
+                    <p class="text-sm text-slate-500">
+                        Deliveries you have accepted.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="border rounded-xl p-5">
+
+                <div class="flex flex-col
+                            md:flex-row
+                            md:justify-between
+                            gap-4">
+
+                    <div>
+
+                        <h4 class="font-bold">
+                            Order #NG1032
+                        </h4>
+
+                        <p class="text-sm
+                                  text-slate-500 mt-2">
+
+                            Ogun → Lagos
+
+                        </p>
+
+                    </div>
+
+
+                    <span class="bg-blue-100
+                                 text-blue-700
+                                 px-3 py-2
+                                 rounded-full
+                                 text-sm">
+
+                        In Transit
+
+                    </span>
+
+                </div>
+
+
+                <div class="mt-5">
+
+                    <div class="flex justify-between
+                                text-xs text-slate-500">
+
+                        <span>
+                            Pickup
+                        </span>
+
+                        <span>
+                            In Transit
+                        </span>
+
+                        <span>
+                            Delivered
+                        </span>
+
+                    </div>
+
+
+                    <div class="h-2 bg-slate-200
+                                rounded-full mt-2">
+
+                        <div class="h-2
+                                    bg-emerald-600
+                                    rounded-full w-2/3">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPLETED -->
+
+        <section id="completed-placeholder"
+                 class="hidden bg-white border
+                        rounded-2xl p-6">
+
+            <h3 class="text-xl font-bold mb-5">
+                Completed Deliveries
+            </h3>
+
+
+            <div class="space-y-4">
+
+                <div class="border rounded-xl
+                            p-4 flex
+                            justify-between
+                            items-center">
+
+                    <div>
+
+                        <p class="font-semibold">
+                            #NG1021
+                        </p>
+
+                        <p class="text-sm
+                                  text-slate-500">
+                            Rice — Lagos
+                        </p>
+
+                    </div>
+
+
+                    <span class="text-emerald-600">
+                        ✓ Delivered
+                    </span>
+
+                </div>
+
+
+                <div class="border rounded-xl
+                            p-4 flex
+                            justify-between
+                            items-center">
+
+                    <div>
+
+                        <p class="font-semibold">
+                            #NG1019
+                        </p>
+
+                        <p class="text-sm
+                                  text-slate-500">
+                            Tomatoes — Ikeja
+                        </p>
+
+                    </div>
+
+
+                    <span class="text-emerald-600">
+                        ✓ Delivered
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<script>
+
+lucide.createIcons();
+
+
+// MOBILE MENU
+
+const menuButton =
+    document.getElementById("menuButton");
+
+const sidebar =
+    document.getElementById("sidebar");
+
+
+menuButton.addEventListener("click", () => {
+
+    sidebar.classList.toggle("-translate-x-full");
+
+});
+
+
+// ACCEPT DELIVERY
+
+const acceptButtons =
+    document.querySelectorAll(".acceptOrder");
+
+
+acceptButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        button.textContent =
+            "Accepted ✓";
+
+        button.classList.remove(
+            "bg-emerald-600"
+        );
+
+        button.classList.add(
+            "bg-slate-500"
+        );
+
+        button.disabled = true;
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

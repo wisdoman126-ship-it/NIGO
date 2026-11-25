@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIGO | All Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+    <nav class="bg-emerald-900 px-6 py-4 text-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <a href="{{ url_for('admin_dashboard') }}" class="text-xl font-bold">NIGO | Admin</a>
+            <a href="{{ url_for('admin_dashboard') }}" class="rounded bg-white px-4 py-2 text-emerald-900">
+                Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <main class="mx-auto max-w-7xl px-4 py-8">
+        <h1 class="mb-2 text-3xl font-bold text-emerald-900">All products</h1>
+        <p class="mb-6 text-slate-600">Review product listings, farmer details, locations, and current stock status.</p>
+
+        <div class="overflow-x-auto rounded-xl border bg-white shadow-sm">
+            <table class="w-full min-w-[850px] text-left text-sm">
+                <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+                    <tr>
+                        <th class="px-5 py-4">Product</th>
+                        <th class="px-5 py-4">Farmer</th>
+                        <th class="px-5 py-4">Location</th>
+                        <th class="px-5 py-4">Price</th>
+                        <th class="px-5 py-4">Available quantity</th>
+                        <th class="px-5 py-4">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for product in products %}
+                        <tr>
+                            <td class="px-5 py-4">
+                                <span class="font-semibold">{{ product.product_name }}</span>
+                                <span class="block text-xs text-slate-500">{{ product.description or "No description" }}</span>
+                            </td>
+                            <td class="px-5 py-4">
+                                {{ product.farmer.fam_fname }} {{ product.farmer.fam_lname }}
+                                {% if not product.farmer.is_active %}
+                                    <span class="block text-xs text-red-600">Farmer account inactive</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-5 py-4">{{ product.location or product.farmer.fam_address }}</td>
+                            <td class="px-5 py-4">₦{{ "%.2f"|format(product.price) }}</td>
+                            <td class="px-5 py-4">{{ available_quantities[product.product_id] }}</td>
+                            <td class="px-5 py-4">
+                                <span class="rounded-full px-3 py-1 text-xs font-semibold
+                                    {% if product.status == 'available' %}bg-emerald-100 text-emerald-800
+                                    {% elif product.status == 'out_of_stock' %}bg-amber-100 text-amber-800
+                                    {% else %}bg-slate-100 text-slate-700{% endif %}">
+                                    {{ product.status|replace("_", " ")|capitalize }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="px-5 py-12 text-center text-slate-500">
+                                No products have been listed.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

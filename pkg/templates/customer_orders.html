@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | NIGO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+    <nav class="bg-emerald-800 px-6 py-4 text-white">
+        <div class="mx-auto flex max-w-5xl items-center justify-between">
+            <a href="{{ url_for('customer_dashboard') }}" class="text-xl font-bold">NIGO</a>
+            <a href="{{ url_for('mycart') }}" class="rounded bg-white px-4 py-2 font-semibold text-emerald-800">My Cart</a>
+        </div>
+    </nav>
+    <main class="mx-auto max-w-5xl px-4 py-8">
+        <h1 class="mb-2 text-3xl font-bold text-emerald-900">My Orders</h1>
+        <p class="mb-6 text-slate-600">View delivery quotes, payment status, and order progress.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="mb-4 rounded-lg bg-emerald-100 p-3 text-emerald-900">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="space-y-5">
+            {% for order in orders %}
+                <section class="rounded-xl border bg-white p-5 shadow-sm">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <h2 class="text-xl font-bold text-emerald-900">Order #{{ order.order_id }}</h2>
+                            <p class="mt-1 text-sm text-slate-600">{{ order.order_date.strftime('%d %b %Y') }}</p>
+                        </div>
+                        <span class="rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold">{{ order.status|capitalize }}</span>
+                    </div>
+
+                    <p class="mt-4"><span class="font-semibold">Delivery location:</span> {{ order.delivery_address }}</p>
+                    <ul class="mt-3 space-y-1 text-sm text-slate-600">
+                        {% for item in order.items %}
+                            <li>{{ item.quantity }} × {{ item.product.product_name }} — ₦{{ "%.2f"|format(item.subtotal) }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <div class="mt-4 border-t pt-4">
+                        <p>Products: ₦{{ "%.2f"|format(order.total_amount) }}</p>
+                        {% if order.delivery_fee_quoted %}
+                            <p>Delivery fee: ₦{{ "%.2f"|format(order.delivery_fee) }}</p>
+                            <p class="mt-1 text-lg font-bold text-emerald-700">
+                                Total due: ₦{{ "%.2f"|format(order.total_amount + order.delivery_fee) }}
+                            </p>
+                        {% else %}
+                            <p class="mt-1 font-semibold text-amber-700">Waiting for the admin to quote delivery.</p>
+                        {% endif %}
+                    </div>
+
+                    {% if order.status == "pending" and order.delivery_fee_quoted %}
+                        <form class="mt-4" action="{{ url_for('pay_for_order', order_id=order.order_id) }}" method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="rounded-lg bg-emerald-700 px-5 py-3 font-semibold text-white hover:bg-emerald-800">
+                                Pay securely with Paystack
+                            </button>
+                        </form>
+                    {% endif %}
+
+                    {% if order.payments %}
+                        <div class="mt-4 border-t pt-3 text-sm text-slate-600">
+                            {% for payment in order.payments %}
+                                <p>Payment {{ payment.reference }}: {{ payment.status|capitalize }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    {% set transporter_confirmation = order.delivery_confirmations
+                        |selectattr("confirmer_type", "equalto", "transporter")
+                        |selectattr("confirmer_id", "equalto", order.transporter_id)
+                        |list %}
+                    {% set customer_confirmation = order.delivery_confirmations
+                        |selectattr("confirmer_type", "equalto", "customer")
+                        |selectattr("confirmer_id", "equalto", customer.cust_id)
+                        |list %}
+                    {% if order.transporter_id and transporter_confirmation %}
+                        <div class="mt-4 rounded-lg bg-blue-50 p-4">
+                            <p class="font-semibold text-blue-900">The transporter reported this delivery.</p>
+                            <p class="mt-1 text-sm text-slate-600">
+                                Your confirmation and each farmer's handoff confirmation are required to complete the order.
+                            </p>
+                            {% if customer_confirmation %}
+                                <p class="mt-2 font-semibold text-emerald-700">
+                                    You confirmed receipt on {{ customer_confirmation[0].confirmed_at.strftime('%d %b %Y %H:%M') }}.
+                                </p>
+                            {% elif order.status != "delivered" %}
+                                <form class="mt-3" action="{{ url_for('confirm_order_received', order_id=order.order_id) }}" method="POST">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white">
+                                        Confirm I received the products
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </section>
+            {% else %}
+                <div class="rounded-xl border bg-white p-10 text-center text-slate-600">
+                    You have not placed any orders yet.
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

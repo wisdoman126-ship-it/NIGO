@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIGO | Payments</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+    <nav class="bg-emerald-900 px-6 py-4 text-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <a href="{{ url_for('admin_dashboard') }}" class="text-xl font-bold">NIGO | Admin</a>
+            <a href="{{ url_for('admin_dashboard') }}" class="rounded bg-white px-4 py-2 text-emerald-900">
+                Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <main class="mx-auto max-w-7xl px-4 py-8">
+        <h1 class="mb-2 text-3xl font-bold text-emerald-900">Orders, Payments &amp; Payouts</h1>
+        <p class="mb-6 text-gray-600">Set delivery quotes, verify Paystack payments, and record bank transfers.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="mb-4 rounded-lg bg-emerald-100 p-3 text-emerald-900">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="mb-8 rounded-xl border bg-white p-5 shadow-sm">
+            <h2 class="mb-1 text-xl font-bold text-emerald-900">Orders awaiting delivery quotes</h2>
+            <p class="mb-4 text-sm text-slate-600">Customers pay the quoted delivery fee with the order.</p>
+            <div class="mb-5 rounded-lg border border-blue-200 bg-blue-50 p-4">
+                <h3 class="font-semibold text-blue-900">Active transporter locations</h3>
+                <p class="mb-2 text-xs text-blue-800">Transporters are not assigned until after payment; these are their registered operating addresses.</p>
+                <ul class="space-y-1 text-sm text-slate-700">
+                    {% for transporter in available_transporters %}
+                        <li>{{ transporter.trans_fname }} {{ transporter.trans_lname }} — {{ transporter.trans_address }}</li>
+                    {% else %}
+                        <li>No active transporters are registered.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="space-y-4">
+                {% for order in orders_to_quote %}
+                    {% if not order.payments|selectattr("status", "equalto", "successful")|list %}
+                        <form action="{{ url_for('set_order_delivery_fee', order_id=order.order_id) }}" method="POST" class="grid gap-3 rounded-lg border p-4 md:grid-cols-[1fr_auto_auto] md:items-center">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <div>
+                                <p class="font-semibold">Order #{{ order.order_id }} · {{ order.customer.cust_fname }} {{ order.customer.cust_lname }}</p>
+                                <p class="text-sm text-slate-600">Customer destination: {{ order.delivery_address }}</p>
+                                <div class="mt-2">
+                                    <p class="text-sm font-semibold text-slate-700">Farmer pickup locations:</p>
+                                    <ul class="list-inside list-disc text-sm text-slate-600">
+                                        {% for item in order.items %}
+                                            <li>{{ item.product.farmer.fam_fname }} {{ item.product.farmer.fam_lname }} — {{ item.product.location or item.product.farmer.fam_address }}</li>
+                                        {% else %}
+                                            <li>No products are associated with this order.</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                <p class="text-sm text-slate-600">Products total: ₦{{ "%.2f"|format(order.total_amount) }}</p>
+                            </div>
+                            <label class="text-sm">
+                                Delivery fee (₦)
+                                <input type="number" name="delivery_fee" min="0.01" step="0.01" required value="{% if order.delivery_fee_quoted %}{{ order.delivery_fee }}{% endif %}" class="mt-1 w-full rounded border p-2">
+                            </label>
+                            <button class="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white">Save quote</button>
+                        </form>
+                    {% endif %}
+                {% else %}
+                    <p class="text-slate-600">No orders are awaiting a quote.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <h2 class="mb-3 text-xl font-bold text-emerald-900">Paystack transactions</h2>
+        <div class="mb-8 overflow-x-auto rounded-xl border bg-white shadow-sm">
+            <table class="w-full min-w-[850px] text-left text-sm">
+                <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+                    <tr>
+                        <th class="px-5 py-4">Reference</th>
+                        <th class="px-5 py-4">Customer</th>
+                        <th class="px-5 py-4">Order</th>
+                        <th class="px-5 py-4">Amount</th>
+                        <th class="px-5 py-4">Payment status</th>
+                        <th class="px-5 py-4">Order status</th>
+                        <th class="px-5 py-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for payment in payments %}
+                        <tr>
+                            <td class="px-5 py-4 font-mono text-xs">{{ payment.reference }}</td>
+                            <td class="px-5 py-4">
+                                {{ payment.order.customer.cust_fname }} {{ payment.order.customer.cust_lname }}
+                                <span class="block text-xs text-slate-500">{{ payment.order.customer.cust_email }}</span>
+                            </td>
+                            <td class="px-5 py-4">#{{ payment.order_id }}</td>
+                            <td class="px-5 py-4">₦{{ "%.2f"|format(payment.amount_kobo / 100) }}</td>
+                            <td class="px-5 py-4">{{ payment.status|capitalize }}</td>
+                            <td class="px-5 py-4">{{ payment.order.status|capitalize }}</td>
+                            <td class="px-5 py-4">
+                                {% if payment.status != "successful" %}
+                                    <form action="{{ url_for('verify_admin_payment', payment_id=payment.payment_id) }}" method="POST">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="rounded-lg bg-emerald-700 px-3 py-2 font-semibold text-white hover:bg-emerald-800">
+                                            Verify with Paystack
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <span class="font-semibold text-emerald-700">Confirmed</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="7" class="px-5 py-12 text-center text-slate-500">No payments have been initiated.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <section class="mb-8 rounded-xl border bg-white p-5 shadow-sm">
+            <h2 class="mb-4 text-xl font-bold text-emerald-900">Saved recipient bank accounts</h2>
+            <p class="mb-4 text-sm text-amber-800">Full account numbers are visible only to the account owner and admin.</p>
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[650px] text-left text-sm">
+                    <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+                        <tr><th class="p-3">Recipient</th><th class="p-3">Bank</th><th class="p-3">Account name</th><th class="p-3">Account number</th></tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        {% for bank_account in bank_accounts %}
+                            <tr>
+                                <td class="p-3">
+                                    {% if bank_account.farmer %}
+                                        Farmer: {{ bank_account.farmer.fam_fname }} {{ bank_account.farmer.fam_lname }}
+                                    {% else %}
+                                        Transporter: {{ bank_account.transporter.trans_fname }} {{ bank_account.transporter.trans_lname }}
+                                    {% endif %}
+                                </td>
+                                <td class="p-3">{{ bank_account.bank_name }}</td>
+                                <td class="p-3">{{ bank_account.account_name }}</td>
+                                <td class="p-3 font-mono">{{ bank_account.account_number }}</td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="4" class="p-4 text-center text-slate-500">No bank details have been saved.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="rounded-xl border bg-white p-5 shadow-sm">
+            <h2 class="mb-1 text-xl font-bold text-emerald-900">Manual payouts</h2>
+            <p class="mb-4 text-sm text-slate-600">Transfer funds through your bank, then record the bank reference here. Each recipient has a 5% commission deduction.</p>
+            <div class="space-y-4">
+                {% for payout in payouts %}
+                    <div class="grid gap-4 rounded-lg border p-4 lg:grid-cols-[1fr_auto] lg:items-center">
+                        <div>
+                            {% if payout.farmer %}
+                                <p class="font-semibold">Farmer: {{ payout.farmer.fam_fname }} {{ payout.farmer.fam_lname }}</p>
+                                {% set bank_account = payout.farmer.bank_account %}
+                            {% else %}
+                                <p class="font-semibold">Transporter: {{ payout.transporter.trans_fname }} {{ payout.transporter.trans_lname }}</p>
+                                {% set bank_account = payout.transporter.bank_account %}
+                            {% endif %}
+                            <p class="text-sm text-slate-600">Order #{{ payout.order_id }} · {{ payout.status|capitalize }}</p>
+                            <p class="text-sm">Gross ₦{{ "%.2f"|format(payout.gross_amount) }} − 5% (₦{{ "%.2f"|format(payout.commission_amount) }})</p>
+                            <p class="font-bold text-emerald-800">Pay recipient: ₦{{ "%.2f"|format(payout.net_amount) }}</p>
+                            {% if bank_account %}
+                                <p class="text-sm text-slate-600">{{ bank_account.bank_name }} · {{ bank_account.account_name }} · {{ bank_account.account_number }}</p>
+                            {% else %}
+                                <p class="text-sm font-semibold text-red-700">Recipient has not saved bank details.</p>
+                            {% endif %}
+                            {% if payout.external_reference %}
+                                <p class="text-sm text-slate-600">Transfer reference: {{ payout.external_reference }}</p>
+                            {% endif %}
+                        </div>
+                        {% if payout.status == "pending" and bank_account %}
+                            <form action="{{ url_for('mark_payout_paid', payout_id=payout.payout_id) }}" method="POST" class="flex flex-col gap-2 sm:flex-row">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input name="external_reference" maxlength="100" required placeholder="Bank transfer reference" class="rounded border p-2">
+                                <button class="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white">Record paid</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <p class="text-slate-600">Verified customer payments will create payout balances.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>

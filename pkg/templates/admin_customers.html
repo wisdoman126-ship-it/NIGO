@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIGO | Customers Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gray-100">
+
+    <nav class="bg-emerald-900 p-5 text-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="text-xl font-bold">
+                NIGO | Admin
+            </a>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="rounded bg-white px-4 py-2 text-emerald-900">
+                Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <main class="mx-auto max-w-7xl px-4 py-8">
+
+        <h1 class="mb-2 text-3xl font-bold text-emerald-900">
+            Customers Management
+        </h1>
+
+        <p class="mb-6 text-gray-600">
+            View registered customers and their personal details.
+        </p>
+
+        <div class="mb-6 rounded-xl bg-white p-5 shadow">
+            <p class="text-sm text-gray-500">Registered Customers</p>
+            <p class="mt-2 text-3xl font-bold text-emerald-800">
+                {{ customers|length }}
+            </p>
+        </div>
+
+        {% if customers %}
+            <div class="overflow-x-auto rounded-xl bg-white shadow">
+                <table class="w-full text-left">
+                    <thead class="bg-emerald-900 text-white">
+                        <tr>
+                            <th class="p-4">Full Name</th>
+                            <th class="p-4">Username</th>
+                            <th class="p-4">Email</th>
+                            <th class="p-4">Phone</th>
+                            <th class="p-4">Address</th>
+                            <th class="p-4">Registered</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y">
+                        {% for customer in customers %}
+                            <tr class="hover:bg-emerald-50">
+                                <td class="p-4 font-semibold">
+                                    {{ customer.cust_fname }}
+                                    {{ customer.cust_lname }}
+                                </td>
+
+                                <td class="p-4">
+                                    {{ customer.cust_uname }}
+                                </td>
+
+                                <td class="p-4">
+                                    {{ customer.cust_email }}
+                                </td>
+
+                                <td class="p-4">
+                                    {{ customer.cust_phone }}
+                                </td>
+
+                                <td class="p-4">
+                                    {{ customer.cust_address }}
+                                </td>
+
+                                <td class="p-4">
+                                    {% if customer.cust_datereg %}
+                                        {{ customer.cust_datereg.strftime('%d %b %Y') }}
+                                    {% else %}
+                                        Not available
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="rounded-xl bg-white p-8 text-center shadow">
+                <h2 class="text-xl font-semibold">
+                    No customers registered yet
+                </h2>
+                <p class="mt-2 text-gray-500">
+                    Registered customers will appear here.
+                </p>
+            </div>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIGO | Add Product</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-6">
+
+    <div class="mx-auto max-w-lg rounded-lg bg-white p-6 shadow">
+
+        <h1 class="mb-4 text-2xl font-bold text-emerald-800">
+            Add Your Product
+        </h1>
+
+        <form method="POST"
+      action="{{ url_for('add_product') }}"
+      enctype="multipart/form-data">
+         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label class="block mb-1">Product Name</label>
+            <input type="text" name="product_name" required
+                   class="mb-4 w-full rounded border p-2">
+
+            <label class="block mb-1">Description</label>
+            <textarea name="product_description" required
+                      class="mb-4 w-full rounded border p-2"></textarea>
+
+            <label class="block mb-1">Price (₦)</label>
+            <input type="number" name="product_price"
+                   min="0.01" step="0.01" required
+                   class="mb-4 w-full rounded border p-2">
+
+            <label class="block mb-1">Quantity</label>
+            <input type="number" name="product_quantity"
+                   min="1" step="1" required
+                   class="mb-4 w-full rounded border p-2">
+
+            <label class="block mb-1">Location</label>
+            <input type="text" name="product_location" maxlength="255" required
+                   class="mb-4 w-full rounded border p-2"
+                   placeholder="Where the product is grown or collected">
+            
+<div class="mb-4 rounded-lg border border-gray-300 p-4">
+
+    <label for="product_image"
+           class="mb-3 block font-medium text-gray-700">
+        Product Image
+    </label>
+
+    <input type="file"
+           id="product_image"
+           name="product_image"
+           accept=".jpg,.jpeg,.png,.webp"
+           required
+           class="w-full rounded border p-2">
+
+    <!-- Image preview -->
+    <div id="image_preview_container" class="mt-4 hidden">
+
+        <p class="mb-2 text-sm font-medium text-emerald-800">
+            Preview your product image
+        </p>
+
+        <img id="image_preview"
+             src=""
+             alt="Selected product image preview"
+             class="h-56 w-full rounded-lg border border-gray-200 object-contain bg-gray-50">
+
+        <button type="button"
+                id="remove_image"
+                class="mt-3 rounded bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700">
+            Remove Image
+        </button>
+
+    </div>
+
+</div>
+
+            <!-- Product Category -->
+<div class="mb-4">
+    <label for="category_id"
+           class="mb-2 block font-medium text-gray-700">
+        Product Category
+    </label>
+
+    <select
+        name="category_id"
+        id="category_id"
+        required
+        class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-emerald-600 focus:outline-none"
+    >
+        <option value="">-- Select a category --</option>
+
+        {% for category in categories %}
+            <option value="{{ category.category_id }}">
+                {{ category.category_name }}
+            </option>
+        {% endfor %}
+    </select>
+</div>
+
+            <button type="submit"
+                    class="w-full rounded bg-emerald-700 p-3 text-white hover:bg-emerald-800">
+                Save Product
+            </button>
+
+
+        </form>
+         {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="mb-5 space-y-2">
+                        {% for category, message in messages %}
+                            <p class="rounded-lg bg-emerald-900 px-2 py-3 text-2xl  h-50 text-emerald-400">
+                                {{ message }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+    </div>
+
+
+
+
+<script>
+    const productImage = document.getElementById("product_image");
+    const imagePreview = document.getElementById("image_preview");
+    const previewContainer = document.getElementById("image_preview_container");
+    const removeImageButton = document.getElementById("remove_image");
+
+    productImage.addEventListener("change", function () {
+        const file = this.files[0];
+
+        if (!file) {
+            previewContainer.classList.add("hidden");
+            imagePreview.src = "";
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select a valid image file.");
+            this.value = "";
+            previewContainer.classList.add("hidden");
+            imagePreview.src = "";
+            return;
+        }
+
+        imagePreview.src = URL.createObjectURL(file);
+        previewContainer.classList.remove("hidden");
+    });
+
+    removeImageButton.addEventListener("click", function () {
+        productImage.value = "";
+        imagePreview.src = "";
+        previewContainer.classList.add("hidden");
+    });
+</script>
+
+</body>
+</html>

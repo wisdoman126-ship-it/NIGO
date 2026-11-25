@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIGO | Farmers Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gray-100">
+
+    <nav class="bg-emerald-900 p-5 text-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="text-xl font-bold">
+                NIGO | Admin
+            </a>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="rounded bg-white px-4 py-2 text-emerald-900">
+                Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <main class="mx-auto max-w-7xl px-4 py-8">
+
+        <h1 class="mb-2 text-3xl font-bold text-emerald-900">
+            Farmers Management
+        </h1>
+
+        <p class="mb-6 text-gray-600">
+            View registered farmers, their locations, and listed products.
+        </p>
+
+        <div class="mb-6 rounded-xl bg-white p-5 shadow">
+            <p class="text-sm text-gray-500">Registered Farmers</p>
+
+            <p class="mt-2 text-3xl font-bold text-emerald-800">
+                {{ farmers|length }}
+            </p>
+        </div>
+
+        {% if farmers %}
+
+            <div class="space-y-6">
+
+                {% for farmer in farmers %}
+
+                    <section class="rounded-xl bg-white p-5 shadow">
+
+                        <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+
+                            <div>
+                                <h2 class="text-xl font-bold text-emerald-900">
+                                    {{ farmer.fam_fname }}
+                                    {{ farmer.fam_lname }}
+                                </h2>
+
+                                <p class="mt-2 text-gray-600">
+                                    Username: {{ farmer.fam_uname }}
+                                </p>
+
+                                <p class="text-gray-600">
+                                    Email: {{ farmer.fam_email }}
+                                </p>
+
+                                <p class="text-gray-600">
+                                    Phone: {{ farmer.fam_phone }}
+                                </p>
+
+                                <p class="text-gray-600">
+                                    Location: {{ farmer.fam_address }}
+                                </p>
+
+                                <p class="mt-2 text-sm text-gray-500">
+                                    Registered:
+                                    {% if farmer.fam_datereg %}
+                                        {{ farmer.fam_datereg.strftime('%d %b %Y') }}
+                                    {% else %}
+                                        Not available
+                                    {% endif %}
+                                </p>
+                            </div>
+
+                            <div class="rounded-lg bg-emerald-50 px-4 py-3">
+                                <p class="text-sm text-emerald-800">
+                                    Products Listed
+                                </p>
+
+                                <p class="text-2xl font-bold text-emerald-900">
+                                    {{ farmer.products|length }}
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <form action="{{ url_for('delete_farmer', farmer_id=farmer.fam_id) }}" method="POST" class="mt-4">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit"
+                                    onclick="return confirm('Remove this farmer account? Existing orders and payouts will be preserved.')"
+                                    class="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700">
+                                Remove farmer account
+                            </button>
+                        </form>
+
+                        <hr class="my-5">
+
+                        <h3 class="mb-4 text-lg font-semibold text-gray-800">
+                            This Farmer's Products
+                        </h3>
+
+                        {% if farmer.products %}
+
+                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                                {% for product in farmer.products %}
+
+                                    <div class="rounded-lg border border-gray-200 p-4">
+
+                                        {% for picture in product.pictures %}
+                                            {% if picture.is_primary %}
+                                                <img
+                                                    src="{{ url_for('static', filename=picture.image_url) }}"
+                                                    alt="{{ product.product_name }}"
+                                                    class="mb-3 h-40 w-full rounded-lg bg-gray-100 object-cover">
+                                            {% endif %}
+                                        {% endfor %}
+
+                                        <h4 class="font-bold text-emerald-900">
+                                            {{ product.product_name }}
+                                        </h4>
+
+                                        <p class="mt-2 text-sm text-gray-600">
+                                            Price: ₦{{ product.price }}
+                                        </p>
+
+                                        <p class="text-sm text-gray-600">
+                                            Quantity: {{ product.quantity }}
+                                            {{ product.unit }}
+                                        </p>
+
+                                        <p class="text-sm text-gray-600">
+                                            Status: {{ product.status }}
+                                        </p>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% else %}
+
+                            <p class="rounded-lg bg-gray-50 p-4 text-gray-500">
+                                This farmer has not listed any products yet.
+                            </p>
+
+                        {% endif %}
+
+                    </section>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="rounded-xl bg-white p-8 text-center shadow">
+                <h2 class="text-xl font-semibold text-gray-800">
+                    No farmers registered yet
+                </h2>
+
+                <p class="mt-2 text-gray-500">
+                    Registered farmers will appear here.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

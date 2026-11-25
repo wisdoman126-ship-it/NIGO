@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farmer Dashboard | NIGO</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nigu: {
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+<!-- MOBILE HEADER -->
+<header class="lg:hidden fixed top-0 left-0 right-0 z-50
+               bg-emerald-700 text-white h-16
+               flex items-center justify-between px-5">
+
+    <div class="flex items-center gap-2">
+        <div class="w-9 h-9 bg-white text-emerald-700
+                    rounded-lg flex items-center justify-center
+                    font-bold">
+            N
+        </div>
+
+        <span class="font-bold text-lg">NIGO</span>
+    </div>
+
+    <button id="menuButton">
+        <i data-lucide="menu"></i>
+    </button>
+     {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="mb-5 space-y-2">
+                        {% for category, message in messages %}
+                            <p class="rounded-lg bg-emerald-900 px-2 py-3 text-2xl  h-50 text-emerald-400">
+                                {{ message }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+</header>
+ 
+
+<!-- SIDEBAR -->
+<aside id="sidebar"
+       class="fixed top-0 left-0 bottom-0 z-40
+              w-72 bg-white border-r
+              -translate-x-full lg:translate-x-0
+              transition-transform duration-300">
+
+    <!-- LOGO -->
+
+    <div class="h-20 border-b flex items-center gap-3 px-6">
+
+        <div class="w-11 h-11 bg-emerald-600
+                    text-white rounded-xl
+                    flex items-center justify-center
+                    font-bold text-xl">
+            N
+        </div>
+
+        <div>
+            <h1 class="text-xl font-bold text-emerald-700">
+                NIGo
+            </h1>
+
+            <p class="text-xs text-slate-400">
+                Digital Agriculture
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- PROFILE -->
+
+    <div class="p-5">
+
+        <div class="bg-emerald-50 rounded-xl p-4
+                    flex items-center gap-3">
+
+            <div class="w-11 h-11 bg-emerald-600
+                        rounded-full text-white
+                        flex items-center justify-center
+                        font-bold">
+                F
+            </div>
+              <!-- Flask flash messages -->
+          
+            <div>
+                <h3 class="font-semibold">
+                    welcome {{ farmer.fam_uname}}
+                </h3>
+
+                <p class="text-xs text-emerald-600">
+                    Farmer Account
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="px-4 space-y-2">
+
+        <a href="login.html"
+           class="flex items-center gap-4
+                  px-4 py-3 rounded-xl
+                  bg-emerald-600 text-white">
+
+            <i data-lucide="layout-dashboard"></i>
+
+            <span class="hidden lg:block">
+                Dashboard
+            </span>
+
+        </a>
+
+
+
+
+        <div class="border-t my-5"></div>
+
+
+        
+    </nav>
+<form action="{{url_for('farmer_logout')}}" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class=border rounded w-50 border-emerald-900 text-color-900 >logout</button></form>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="lg:ml-72 pt-20 lg:pt-0">
+
+    <div class="p-5 md:p-8">
+
+        <!-- HEADER -->
+
+        <div class="flex flex-col md:flex-row
+                    md:items-center md:justify-between
+                    gap-4 mb-8">
+
+            <div>
+
+                <p class="text-emerald-600 font-medium">
+                    Welcome ,  {{ farmer.fam_fname}} 👋
+                </p>
+
+                <h2 class="text-3xl font-bold mt-1">
+                    Farmer Dashboard
+                </h2>
+
+                <p class="text-slate-500 mt-1">
+                    Manage your farm and agricultural products.
+                </p>
+
+            </div>
+
+
+       
+
+        </div>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="mb-4 rounded-lg bg-emerald-100 p-3 text-emerald-900">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="mb-8 rounded-xl border bg-white p-5 shadow-sm">
+            <h2 class="mb-2 text-xl font-bold text-emerald-900">Delivery confirmations</h2>
+            <p class="mb-4 text-sm text-slate-600">Confirm your product handoff first. The transporter can report delivery after every farmer on the order confirms.</p>
+            <div class="space-y-4">
+                {% for update in farmer_delivery_orders %}
+                    {% set order = update.order %}
+                    <article class="rounded-lg border p-4">
+                        <h3 class="font-semibold">Order #{{ order.order_id }} · {{ order.status|capitalize }}</h3>
+                        <p class="mt-1 text-sm">Delivery location: {{ order.delivery_address }}</p>
+                        <p class="mt-1 text-sm text-slate-600">
+                            Transporter report:
+                            {% if update.transporter_reported %}Submitted{% else %}Not submitted yet{% endif %}
+                            · Customer:
+                            {% if order.delivery_confirmations|selectattr("confirmer_type", "equalto", "customer")|list %}Confirmed{% else %}Awaiting confirmation{% endif %}
+                        </p>
+                        {% if update.confirmed %}
+                            <p class="mt-2 font-semibold text-emerald-700">You confirmed handoff.</p>
+                        {% elif order.status == "processing" %}
+                            <form action="{{ url_for('confirm_farmer_handoff', order_id=order.order_id) }}" method="POST" class="mt-3">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white">
+                                    Confirm product handoff
+                                </button>
+                            </form>
+                        {% else %}
+                            <p class="mt-2 text-sm text-amber-700">This order is not awaiting a handoff confirmation.</p>
+                        {% endif %}
+                    </article>
+                {% else %}
+                    <p class="text-sm text-slate-600">No assigned deliveries need confirmation.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="mb-8 grid gap-6 lg:grid-cols-2">
+            <div class="rounded-xl border bg-white p-5 shadow-sm">
+                <h2 class="mb-2 text-xl font-bold text-emerald-900">Payout bank account</h2>
+                <p class="mb-3 text-xs text-slate-500">Only you and authorized admins can view these details.</p>
+                {% if farmer.bank_account %}
+                    <p>{{ farmer.bank_account.bank_name }} · {{ farmer.bank_account.account_name }}</p>
+                    <p class="mb-4 text-sm text-slate-600">Account number: {{ farmer.bank_account.account_number }}</p>
+                {% else %}
+                    <p class="mb-4 text-sm text-slate-600">Save your bank details to receive payouts.</p>
+                {% endif %}
+                <form action="{{ url_for('save_farmer_bank_account') }}" method="POST" class="space-y-3">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input name="bank_name" maxlength="100" required placeholder="Bank name" class="w-full rounded border p-3">
+                    <input name="account_name" maxlength="150" required placeholder="Account name" class="w-full rounded border p-3">
+                    <input name="account_number" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit account number" class="w-full rounded border p-3">
+                    <button class="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white">Save bank details</button>
+                </form>
+            </div>
+            <div class="rounded-xl border bg-white p-5 shadow-sm">
+                <h2 class="mb-3 text-xl font-bold text-emerald-900">Payouts</h2>
+                {% for payout in payouts %}
+                    <div class="border-t py-3 text-sm">
+                        <p>Order #{{ payout.order_id }} · {{ payout.status|capitalize }}</p>
+                        <p>Gross ₦{{ "%.2f"|format(payout.gross_amount) }} · 5% fee ₦{{ "%.2f"|format(payout.commission_amount) }}</p>
+                        <p class="font-semibold">Net payout: ₦{{ "%.2f"|format(payout.net_amount) }}</p>
+                        {% if payout.status == "paid" %}
+                            <p>Transfer reference: {{ payout.external_reference }}</p>
+                        {% else %}
+                            <p class="text-amber-700">Awaiting admin bank transfer</p>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <p class="text-sm text-slate-600">Verified customer orders will appear here.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="px-4 py-8">
+<div class="mb-6 flex items-center justify-between gap-4">
+    <h2 class="text-2xl font-bold text-emerald-900">
+        My Products
+    </h2>
+
+    <a href="{{ url_for('add_product') }}"
+       class="rounded-lg bg-emerald-700 px-4 py-3 font-semibold text-white">
+        + Add Product
+    </a>
+</div>
+{% if products %}
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+        {% for product in products %}
+
+            <div class="overflow-hidden rounded-xl bg-white shadow">
+
+                {% set picture = product.pictures
+                    | selectattr("is_primary")
+                    | first %}
+
+                {% if picture %}
+                    <img
+                        src="{{ url_for('static', filename=picture.image_url) }}"
+                        alt="{{ product.product_name }}"
+                        class="h-48 w-full object-cover"
+                    >
+                {% endif %}
+
+                <div class="p-4">
+
+                    <h3 class="text-lg font-bold text-emerald-800">
+                        {{ product.product_name }}
+                    </h3>
+
+                    <p class="mt-2 text-gray-600">
+                        {{ product.description }}
+                    </p>
+
+                    <p class="mt-2 font-semibold text-emerald-700">
+                        ₦{{ product.price }}
+                    </p>
+
+                    <p class="mt-1 text-sm text-gray-500">
+                        Available quantity: {{ available_quantities[product.product_id] }}
+                    </p>
+
+                    <p class="mt-1 text-sm text-gray-600">
+                        Location: {{ product.location or farmer.fam_address }}
+                    </p>
+
+                    <form action="{{ url_for('delete_farmer_product', product_id=product.product_id) }}"
+                          method="POST"
+                          class="mt-4"
+                          onsubmit="return confirm('Remove this product from the marketplace? Past order records will be kept.');">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit"
+                                class="rounded-lg border border-red-300 px-4 py-2 font-semibold text-red-700 hover:bg-red-50">
+                            Remove product
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <p class="rounded-lg bg-gray-50 p-6 text-gray-600">
+        No products available yet.
+    </p>
+
+{% endif %}
+                
+                
+
+<script>
+
+lucide.createIcons();
+
+const menuButton = document.getElementById("menuButton");
+const sidebar = document.getElementById("sidebar");
+
+menuButton.addEventListener("click", () => {
+
+    sidebar.classList.toggle("-translate-x-full");
+
+});
+
+
+const modal = document.getElementById("productModal");
+
+const openButtons = [
+    document.getElementById("openProduct"),
+    document.getElementById("openProduct2")
+];
+
+openButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+    });
+
+});
+
+
+document.getElementById("closeProduct")
+    .addEventListener("click", () => {
+
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+
+    });
+
+</script>
+
+</body>
+</html>

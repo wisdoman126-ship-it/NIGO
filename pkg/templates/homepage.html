@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>nigo digital agriculture home page  </title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+
+</head>
+<body>
+
+<nav class="bg-emerald-900 fixed w-full z-20 top-0 start-0 border-b border-default">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+    <a href="https://flowbite.com/" class="flex items-center space-x-3 rtl:space-x-reverse">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" class="h-15 w-30" alt="nigo digital logo picture" >
+         
+        <span class="self-center text-xl text-white text-heading font-semibold whitespace-nowrap">DIGITAL</span><span class="self-center text-xl text-emerald-400 text-heading font-semibold whitespace-nowrap">agriculture</span>
+    </a>
+    <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary" aria-controls="navbar-default" aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/></svg>
+    </button>
+    <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+      <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
+        <li>
+          <a href="{{url_for('homepage')}}" class="block py-2 px-3 text-white bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0" aria-current="page">Home</a>
+        </li>
+        <li>
+          <a href="{{url_for('about')}}" class="block py-2 px-3 text-emerald-400 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">About</a>
+        </li>
+        <li>
+          <a href="{{url_for('services')}}" class="block py-2 px-3 text-white text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Services</a>
+        </li>
+        <li>
+          <a href="{{url_for('register_customer')}}" class="block py-2 px-3 text-heading text-emerald-400 rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">register</a>
+        </li>
+        <li>
+          <a href="{{url_for('login_admin')}}" class="block py-2 px-3 text-white text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">login</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<! -----END of navabar --->
+
+
+
+<section class="relative min-h-[600px] flex items-center overflow-hidden font-sans">
+
+    <!-- Background video -->
+    <video
+        autoplay
+        muted
+        loop
+        playsinline
+        class="absolute inset-0 w-full h-full object-cover"
+    >
+        <source
+            src="{{ url_for('static', filename='videos/bk_nigo.mp4') }}"
+            type="video/mp4"
+        >
+        Your browser does not support background videos.
+    </video>
+
+    <!-- Dark overlay -->
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <!-- Hero content -->
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 py-24 text-white">
+
+        <p class="text-emerald-300 font-semibold uppercase tracking-[0.25em] text-sm md:text-base mb-6">
+            Welcome to NIGO
+        </p>
+
+        <p class="text-base md:text-lg lg:text-xl text-gray-100 leading-relaxed max-w-3xl mb-6">
+            NIGO is a digital agriculture marketplace designed to connect Nigerian farmers, customers, and transporters on one platform.
+        </p>
+
+        <p class="text-base md:text-lg lg:text-xl text-gray-100 leading-relaxed max-w-3xl mb-6">
+            The idea is to make it easier for farmers to sell their agricultural produce, for customers to find and buy farm products, and for transporters to help deliver orders from sellers to buyers.
+        </p>
+
+        <p class="text-base md:text-lg lg:text-xl text-gray-100 leading-relaxed max-w-3xl mb-10">
+            Think of NIGO as a digital bridge between the farm and the consumer.
+        </p>
+
+        <!-- Login buttons -->
+        <div class="flex flex-wrap gap-4">
+
+            <a href="{{url_for('login_customer')}}"
+               class="inline-flex items-center justify-center border border-white/80  hover:bg-emerald-700 text-white px-7 py-3.5 rounded-lg font-semibold shadow-lg transition duration-300">
+                login has a customer
+            </a>
+
+            <a href="{{url_for('login_farmer')}}"
+               class="inline-flex items-center justify-center border border-white/80 hover:bg-white hover:text-emerald-900 px-7 py-3.5 rounded-lg font-semibold transition duration-300">
+                login as a Farmer
+            </a>
+
+            <a href="{{url_for('login_transporter')}}"
+               class="inline-flex items-center justify-center border border-white/80 hover:bg-white hover:text-emerald-900 px-7 py-3.5 rounded-lg font-semibold transition duration-300">
+                login as a transporter
+            </a>
+
+        </div>
+
+    </div>
+</section>
+```
+
+<! ---- end of hero section ---->
+<!-- NIGO Services Section -->
+<section class="relative h-670 flex items-center overflow-hidden">
+ <img
+        src="{{ url_for('static', filename='images/farmer.png') }}"
+        alt="Local farmer planting crops"
+        class="absolute inset-0 w-full h-full object-cover"
+    >
+    <!-- Transparent dark overlay -->
+    <div class="absolute inset-0 bg-black/50 pt-180 ">
+         <div class="text-center max-w-3xl mx-auto mb-14  ">
+            <h1 class="border border-w-50 border-emerald-900 rounded-xl bg-slate-200    text-4xl text-emerald-400  font-semibold uppercase tracking-widest mb-3">
+                Our Services
+            </h1>
+
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-5">
+                What Does NIGO Offer?
+            </h2>
+
+            <p class="text-white text-lg leading-relaxed">
+                NIGO connects farmers, customers, and transporters through
+                a digital platform designed to make agricultural trading
+                and delivery easier.
+            </p>
+        </div>
+
+        <!-- Parent Div: Responsive Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 ">
+
+            <!-- Child 1: Online Marketplace -->
+            <div class="p-8 rounded-2xl border border-gray-200 bg-emerald-900 hover:shadow-lg hover:border-emerald-300 transition duration-300">
+                <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 mb-6">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor"
+                         viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M3 7l9-4 9 4M4 10h16M5 10v9h14v-9M9 19v-5h6v5"/>
+                    </svg>
+                </div>
+
+                <h3 class="text-xl font-bold text-white mb-3">
+                    Online Agricultural Marketplace
+                </h3>
+
+                <p class="text-white leading-relaxed">
+                    Farmers can upload agricultural products, add descriptions,
+                    set prices, provide quantities, and showcase their produce
+                    for customers to browse.
+                </p>
+            </div>
+
+            <!-- Child 2: Product Discovery -->
+            <div class="p-8 rounded-2xl border border-gray-200 bg-emerald-900 hover:shadow-lg hover:border-emerald-300 transition duration-300">
+                <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 mb-6">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor"
+                         viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M21 21l-5-5m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+
+                <h3 class="text-xl font-bold text-white mb-3">
+                    Product Discovery and Ordering
+                </h3>
+
+                <p class="text-white leading-relaxed">
+                    Customers can explore available farm produce, compare
+                    products, choose quantities, add items to their cart,
+                    and place orders.
+                </p>
+            </div>
+
+            <!-- Child 3: Logistics -->
+            <div class="p-8 rounded-2xl border border-gray-200 bg-emerald-900 hover:shadow-lg hover:border-emerald-300 transition duration-300 ">
+                <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 mb-6">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor"
+                         viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M3 7h11v10H3zM14 11h4l3 3v3h-7zM7 20a2 2 0 100-4 2 2 0 000 4zm11 0a2 2 0 100-4 2 2 0 000 4z"/>
+                    </svg>
+                </div>
+
+                <h3 class="text-xl font-bold text-white mb-3">
+                    Agricultural Logistics
+                </h3>
+
+                <p class="text-white leading-relaxed">
+                    Transporters can view orders that require delivery and
+                    accept delivery jobs to move agricultural produce
+                    from sellers to customers.
+                </p>
+            </div>
+
+            <!-- Child 4: Farmer Market Access -->
+            <div class="p-8 rounded-2xl border border-gray-200 bg-emerald-900 hover:shadow-lg hover:border-emerald-300 transition duration-300">
+                <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 mb-6">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor"
+                         viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M12 21s-7-4.5-7-11a7 7 0 1114 0c0 6.5-7 11-7 11z"/>
+                        <circle cx="12" cy="10" r="2"/>
+                    </svg>
+                </div>
+
+                <h3 class="text-xl font-bold text-white mb-3">
+                    Farmer Visibility and Market Access
+                </h3>
+
+                <p class="text-white leading-relaxed">
+                    Farmers get an online space to showcase their produce
+                    and reach potential buyers beyond their immediate
+                    surroundings, depending on delivery coverage.
+                </p>
+            </div>
+
+            <!-- Child 5: Order Management -->
+            <div class="p-8 rounded-2xl border border-gray-200 bg-emerald-900  hover:shadow-lg hover:border-emerald-300 transition duration-300">
+                <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-emerald-100 text-white mb-6">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor"
+                         viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M9 5h6m-7 4h8m-8 4h8m-8 4h5M6 3h12a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2z"/>
+                    </svg>
+                </div>
+
+                <h3 class="text-xl font-bold text-white mb-3">
+                    Order Management
+                </h3>
+
+                <p class="text-white leading-relaxed">
+                    Farmers can review customer orders, while customers
+                    and transporters can access the order information
+                    relevant to their respective activities.
+                </p>
+            </div>
+
+            <!-- Child 6: Delivery Coordination -->
+            <div class="p-8 rounded-2xl border border-gray-200 bg-emerald-900  hover:shadow-lg hover:border-emerald-300 transition duration-300">
+                <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-emerald-100 text-white mb-6">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor"
+                         viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/>
+                        <circle cx="12" cy="12" r="5"/>
+                    </svg>
+                </div>
+
+                <h3 class="text-xl font-bold text-white mb-3">
+                    Delivery Coordination
+                </h3>
+
+                <p class="text-white  leading-relaxed">
+                    NIGO helps connect orders with transporters to support
+                    communication and coordination between sellers,
+                    delivery providers, and buyers.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    </div>
+    
+
+        <!-- Section Heading -->
+       
+</section>
+
+
+
+<footer class="fixed bottom-0 left-0 z-20 w-full p-4 bg-emerald-900 border-t border-default shadow-sm md:flex md:items-center md:justify-between md:p-6">
+    <span class="text-sm text-body text-white sm:text-center">© 2026 <a href="https://flowbite.com/" class="hover:underline">NIGO™</a>. All Rights Reserved.
+    </span>
+    <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-body text-white sm:mt-0">
+        <li>
+            <a href="{{url_for("about")}}" class="hover:underline me-4 md:me-6">About</a>
+        </li>
+        <li>
+            <a href="#" class="hover:underline me-4 md:me-6">Privacy Policy</a>
+        </li>
+        <li>
+            <a href="#" class="hover:underline me-4 md:me-6">Licensing</a>
+        </li>
+        <li>
+            <a href="{{url_for("about")}}" class="hover:underline">Contact</a>
+        </li>
+    </ul>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</body>
+</html>
