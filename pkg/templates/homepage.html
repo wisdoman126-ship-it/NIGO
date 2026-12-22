@@ -32,12 +32,14 @@
         <li>
           <a href="{{url_for('services')}}" class="block py-2 px-3 text-white text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Services</a>
         </li>
-        <li>
-          <a href="{{url_for('register_customer')}}" class="block py-2 px-3 text-heading text-emerald-400 rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">register</a>
-        </li>
-        <li>
-          <a href="{{url_for('login_admin')}}" class="block py-2 px-3 text-white text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">login</a>
-        </li>
+        {% if not is_logged_in %}
+          <li>
+            <a href="{{url_for('register_customer')}}" class="block py-2 px-3 text-heading text-emerald-400 rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">register</a>
+          </li>
+          <li>
+            <a href="{{url_for('login_admin')}}" class="block py-2 px-3 text-white text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">login</a>
+          </li>
+        {% endif %}
       </ul>
     </div>
   </div>
@@ -86,6 +88,7 @@
         </p>
 
         <!-- Login buttons -->
+        {% if not is_logged_in %}
         <div class="flex flex-wrap gap-4">
 
             <a href="{{url_for('login_customer')}}"
@@ -104,6 +107,7 @@
             </a>
 
         </div>
+        {% endif %}
 
     </div>
 </section>

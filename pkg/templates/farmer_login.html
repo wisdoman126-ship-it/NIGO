@@ -205,6 +205,7 @@
                             Join NIGO and start connecting your farm to more customers.
                         </p>
 
+                        {% if not is_logged_in %}
                         <a
                             href="{{ url_for('farmer_register') }}"
                             class="mt-4 inline-flex items-center gap-2 font-bold text-emerald-700 hover:text-emerald-900"
@@ -212,6 +213,7 @@
                             Create farmer account
                             <span aria-hidden="true">&rarr;</span>
                         </a>
+                        {% endif %}
                     </div>
 
                     <p class="mt-8 text-center text-xs text-slate-400">

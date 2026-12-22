@@ -99,13 +99,15 @@
 
             </form>
 
-            <p class="text-center text-sm text-gray-600 mt-6">
-                Don't have a transporter account?
-                <a href="{{ url_for('register_transporter') }}"
-                   class="font-semibold text-emerald-700 hover:text-emerald-900">
-                    Register here
-                </a>
-            </p>
+            {% if not is_logged_in %}
+                <p class="text-center text-sm text-gray-600 mt-6">
+                    Don't have a transporter account?
+                    <a href="{{ url_for('register_transporter') }}"
+                       class="font-semibold text-emerald-700 hover:text-emerald-900">
+                        Register here
+                    </a>
+                </p>
+            {% endif %}
 
             <div class="mt-6 border-t border-gray-100 pt-5 text-center">
                 <a href="{{ url_for('homepage') }}"

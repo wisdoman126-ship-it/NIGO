@@ -51,9 +51,11 @@
         <li>
           <a href="{{ url_for('services') }}" class="block py-2 px-3 text-white text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Services</a>
         </li>
+        {% if not is_logged_in %}
         <li>
           <a href="{{ url_for('register_customer') }}" class="block py-2 px-3 text-heading text-emerald-400 rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">register</a>
         </li>
+        {% endif %}
        
       </ul>
     </div>
@@ -971,8 +973,8 @@
         </div>
 
 
+    {% if not is_logged_in %}
     <!-- LOGIN LINK -->
-
     <section
         class="relative isolate mt-10 overflow-hidden rounded-2xl border border-emerald-500/40 bg-cover bg-center px-6 py-10 shadow-2xl sm:px-10 sm:py-12"
         style="background-image: url('{{ url_for('static', filename='images/bkregister.jpg') }}');"
@@ -1004,6 +1006,7 @@
             </div>
         </div>
     </section>
+    {% endif %}
 
 </main>
 

@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, session
 from pkg import config
 from flask_migrate import Migrate
 from flask_mail import Mail
@@ -30,6 +30,22 @@ def create_app():
 
 
 app = create_app()
+
+
+@app.context_processor
+def authentication_status():
+    return {
+        "is_logged_in": any(
+            session.get(key) is not None
+            for key in (
+                "onlinecustomer",
+                "onlinefarmer",
+                "onlinetransporter",
+                "onlineadmin",
+            )
+        )
+    }
+
 
 from pkg import admin_routes
 from pkg import customer_routes

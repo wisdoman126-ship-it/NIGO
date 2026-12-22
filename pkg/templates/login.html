@@ -127,6 +127,7 @@
 
     </form>
 
+    {% if not is_logged_in %}
     <!-- Register -->
     <div class="text-center mt-7 pt-6 border-t border-gray-200">
         <p class="text-sm text-gray-600">
@@ -137,6 +138,7 @@
             </a>
         </p>
     </div>
+    {% endif %}
 
 </div>
 ```
